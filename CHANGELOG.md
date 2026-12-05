@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.0](https://github.com/sayanmohsin/nice-code/compare/v0.3.3...v0.4.0) (2026-12-05)
+
+
+### Features
+
+* strengthen security guidance and release safeguards ([e3c9d33](https://github.com/sayanmohsin/nice-code/commit/e3c9d33f894b032af6586e5b7333992d73765f0d))
+
 ## [0.3.3](https://github.com/sayanmohsin/nice-code/compare/v0.3.2...v0.3.3) (2026-11-25)
 
 
