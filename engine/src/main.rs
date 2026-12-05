@@ -90,7 +90,7 @@ struct Args {
     all: bool,
     #[arg(
         long,
-        help = "Compare committed GitHub CI changes and run available native project tools"
+        help = "Compare GitHub CI changes and run native tools (including project-provided wrappers; use only with trusted projects)"
     )]
     ci: bool,
     #[arg(
@@ -848,7 +848,12 @@ fn discover(
                 .any(|pattern| path_matches(pattern, path))
         })
         .map(|path| {
-            fs::read_to_string(project.join(path))
+            let candidate = fs::canonicalize(project.join(path))
+                .map_err(|error| format!("cannot resolve {path}: {error}"))?;
+            if !candidate.starts_with(project) {
+                return Err(format!("source path escapes project: {path}"));
+            }
+            fs::read_to_string(candidate)
                 .map(|content| (path.clone(), content))
                 .map_err(|error| format!("cannot read {path}: {error}"))
         })
@@ -1681,6 +1686,33 @@ mod tests {
     fn discovers_supported_extensions() {
         assert!(relative_source(Path::new("/tmp"), Path::new("/tmp/a.rs")).is_some());
         assert!(relative_source(Path::new("/tmp"), Path::new("/tmp/a.md")).is_none());
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn changed_scan_excludes_symlinks_outside_project() {
+        use std::os::unix::fs::symlink;
+        let root = std::env::temp_dir().join(format!("nice-code-symlink-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&root);
+        let project = root.join("project");
+        fs::create_dir_all(&project).unwrap();
+        assert!(
+            Command::new("git")
+                .args(["init", "-q"])
+                .current_dir(&project)
+                .status()
+                .unwrap()
+                .success()
+        );
+        fs::write(root.join("outside.rs"), "secret outside project").unwrap();
+        fs::write(project.join("inside.rs"), "fn main() {} ").unwrap();
+        symlink(root.join("outside.rs"), project.join("external.rs")).unwrap();
+        let project = fs::canonicalize(project).unwrap();
+        let (files, _) =
+            discover(&project, "changed", &ProjectConfig::default(), false, None).unwrap();
+        assert!(files.iter().any(|(path, _)| path == "inside.rs"));
+        assert!(!files.iter().any(|(path, _)| path == "external.rs"));
+        let _ = fs::remove_dir_all(root);
     }
 
     #[test]

@@ -39,5 +39,5 @@ Internal functions may share domain types when they remain inside one trusted bo
 
 ## Sources
 
-- [Microsoft Rust Guidelines](https://microsoft.github.io/rust-guidelines/guidelines/libraries/interoperability/) — library interoperability and external types
+- [Microsoft Rust Guidelines](https://microsoft.github.io/rust-guidelines/guidelines/libs/interop/) — library interoperability and external types
 - [Google TypeScript Style Guide](https://google.github.io/styleguide/tsguide.html) — public API surface

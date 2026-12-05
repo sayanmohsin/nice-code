@@ -29,3 +29,4 @@ Nice Code scans never rewrite project guidance or fetch remote skill content.
 Every registry entry records its source, pinned revision, version, license,
 supported ecosystems, and checked-in content path. Upstream updates must be
 reviewed and incorporated into Nice Code before projects can consume them.
+See [security and source maintenance](security-maintenance.md) for the review process and its limits.

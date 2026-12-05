@@ -28,9 +28,10 @@ test("packed scoped npm package works in a consumer project", () => {
   mkdirSync(join(project, ".nice-code", "resources"), { recursive: true });
   const npmEnv = { ...process.env, npm_config_cache: join(workspace, "npm-cache") };
 
-  const packed = JSON.parse(
+  const packResult = JSON.parse(
     run("npm", ["pack", "--json", "--pack-destination", packageDir], { env: npmEnv }),
-  )[0];
+  );
+  const packed = Array.isArray(packResult) ? packResult[0] : packResult["@sayanmohsin/nice-code"];
   assert.equal(packed.name, "@sayanmohsin/nice-code");
   assert.equal(packed.version, JSON.parse(readFileSync(join(root, "package.json"), "utf8")).version);
 

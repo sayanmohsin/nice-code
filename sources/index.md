@@ -26,6 +26,10 @@ principles and links, not full copies of external documents.
 | Salesforce | [Flaky tests](https://engineering.salesforce.com/flaky-tests-and-how-to-avoid-them-25b84b756f60/) | Deterministic, isolated test design | 2026-09-14 |
 | Meta | [Null-safe Java at scale](https://engineering.fb.com/2024/12/18/android/translating-java-to-kotlin-at-scale/) | Static analysis and null-safety migration | 2026-09-14 |
 | AWS | [Builders' Library: timeouts, retries, and backoff](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/) | Bounded distributed-system failure behavior | 2026-09-14 |
+| OWASP | [Top 10:2025](https://owasp.org/projects/top-ten/) | Web application security risks | 2026-12-04 |
+| NIST | [Secure Software Development Framework](https://csrc.nist.gov/Projects/SSDF) | Secure development practices | 2026-12-04 |
+| NIST | [Post-quantum transition](https://csrc.nist.gov/pubs/ir/8547/final) | Post-quantum migration review | 2026-12-04 |
+| VoltAgent | [Awesome Design MD](https://github.com/VoltAgent/awesome-design-md) | Design reference catalog | Not yet reviewed |
 
 ## Selection rules
 

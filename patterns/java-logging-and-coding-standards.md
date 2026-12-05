@@ -68,5 +68,5 @@ is unavailable or inappropriate.
 ## Sources
 
 - [Spring Boot logging](https://docs.spring.io/spring-boot/4.2/reference/features/logging.html)
-- [SLF4J parameterized logging](https://exo1.slf4j.org/manual/architecture.html)
+- [SLF4J parameterized logging](https://www.slf4j.org/faq.html#logging_performance)
 - [Google Java Style Guide](https://google.github.io/styleguide/javaguide.html)

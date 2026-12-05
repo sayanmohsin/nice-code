@@ -5,7 +5,8 @@ on it. The audit is about evidence and useful engineering judgment, not a qualit
 
 ## Procedure
 
-1. Review every source URL in `sources/index.md` and record whether official guidance changed.
+1. Run `npm run sources:review:online`; review overdue, unreachable, and changed sources using
+   `sources/review-inventory.json` and record decisions. See `docs/security-maintenance.md`.
 2. Run `nice-code --all --project /path/to/project --format json` for representative
    Rust, Go, Java/Spring Boot, TypeScript/React, Dart, and web projects.
 3. Run `bun scripts/metrics.mts report.json` and compare status, category, file-class,

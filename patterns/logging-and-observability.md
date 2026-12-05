@@ -42,4 +42,4 @@ Temporary local debugging may use direct output, but it must not be committed to
 ## Sources
 
 - [Microsoft Rust Guidelines](https://microsoft.github.io/rust-guidelines/guidelines/universal/)
-- [AWS Well-Architected](https://docs.aws.amazon.com/wellarchitected/latest/framework/oe-design-principles.html)
+- [AWS Well-Architected](https://docs.aws.amazon.com/wellarchitected/latest/framework/operational-excellence.html)

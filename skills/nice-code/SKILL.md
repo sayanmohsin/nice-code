@@ -1,7 +1,7 @@
 ---
 name: nice-code
 description: Generic source-backed engineering guidance routed by Nice Code's detected languages and frameworks.
-version: 0.3.0
+version: 0.3.2
 license: MIT
 ---
 
@@ -17,6 +17,7 @@ framework profiles at the same time. Do not assume a project has only one langua
 ## Routing
 
 - General engineering: `knowledge/general/engineering.md`
+- Security and secrets: `patterns/security-and-secrets.md` for security-sensitive work
 - Java: `skills/nice-code/languages/java.md`
 - TypeScript and JavaScript: `skills/nice-code/languages/typescript.md`
 - Rust: `skills/nice-code/languages/rust.md`

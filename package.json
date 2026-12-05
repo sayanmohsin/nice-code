@@ -35,6 +35,7 @@
     "skills/",
     "SKILL.md",
     "README.md",
+    "SECURITY.md",
     "LICENSE"
   ],
   "publishConfig": {
@@ -53,6 +54,9 @@
     "knowledge:compile": "node scripts/knowledge.mjs compile",
     "knowledge:outdated": "node scripts/knowledge.mjs outdated",
     "knowledge:list": "node scripts/knowledge.mjs list",
+    "sources:review": "node scripts/source-review.mjs",
+    "sources:check": "node scripts/source-review.mjs --check",
+    "sources:review:online": "node scripts/source-review.mjs --online",
     "rules": "node scripts/rules.mjs",
     "check:contributor": "cargo fmt --manifest-path engine/Cargo.toml -- --check && npm run knowledge:check && npm run skills:check && npm run check:docs && npm run check:version && npm run test:version && npm test && npm run pack:check && git diff --check",
     "hooks:install": "node scripts/pre-commit.mjs --install",
@@ -70,7 +74,7 @@
     "docs:dev": "pnpm --dir docs dev",
     "docs:build": "pnpm --dir docs build",
     "docs:format:check": "pnpm --dir docs format:check",
-    "test:node": "node --test scripts/project.test.mjs scripts/knowledge.test.mjs scripts/package.test.mjs scripts/rules.test.mjs scripts/engine.test.mjs",
+    "test:node": "node --test scripts/project.test.mjs scripts/knowledge.test.mjs scripts/package.test.mjs scripts/rules.test.mjs scripts/engine.test.mjs scripts/source-review.test.mjs",
     "test:version": "bun test scripts/check-version.test.mts"
   }
 }

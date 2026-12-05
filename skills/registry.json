@@ -7,7 +7,7 @@
       "description": "Generic source-backed engineering guidance routed across all detected languages, frameworks, and project rules.",
       "category": "engineering",
       "ecosystems": [],
-      "version": "0.3.0",
+      "version": "0.3.2",
       "source": "https://github.com/sayanmohsin/nice-code",
       "revision": "unified-routing",
       "license": "MIT",

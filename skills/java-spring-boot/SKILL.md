@@ -63,7 +63,7 @@ boundary, lifetime, ownership, and reason for the exception.
 - [Spring AI generic agent skills](https://spring.io/blog/2026/01/13/spring-ai-generic-agent-skills/)
 - [Google Java Style Guide](https://google.github.io/styleguide/javaguide.html)
 - [Spring Boot logging](https://docs.spring.io/spring-boot/4.2/reference/features/logging.html)
-- [SLF4J parameterized logging](https://exo1.slf4j.org/manual/architecture.html)
+- [SLF4J parameterized logging](https://www.slf4j.org/faq.html#logging_performance)
 - [Java practices from public engineering organizations](https://github.com/sayanmohsin/nice-code/blob/main/patterns/java-company-practices.md)
 - [DigitalOcean Java design patterns](https://www.digitalocean.com/community/tutorials/java-design-patterns-example-tutorial)
 - [Refactoring Guru Java patterns](https://refactoring.guru/design-patterns/java)

@@ -43,6 +43,6 @@ An intentionally ignored error must document why ignoring it is safe.
 
 ## Sources
 
-- [Microsoft Rust Guidelines](https://microsoft.github.io/rust-guidelines/guidelines/libraries/ux/)
+- [Microsoft Rust Guidelines](https://microsoft.github.io/rust-guidelines/guidelines/libs/ux/)
 - [Go Code Review Comments](https://go.dev/wiki/CodeReviewComments)
 - [Google Engineering Practices](https://google.github.io/eng-practices/review/reviewer/looking-for.html)

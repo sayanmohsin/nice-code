@@ -1,0 +1,355 @@
+{
+  "schemaVersion": 1,
+  "sources": [
+    {
+      "url": "https://airbnb.io/javascript/",
+      "owner": "Nice Code maintainers",
+      "reviewedOn": "2026-08-26",
+      "reviewAfter": "2027-03-14"
+    },
+    {
+      "url": "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/",
+      "owner": "Nice Code maintainers",
+      "reviewedOn": "2026-09-14",
+      "reviewAfter": "2027-03-14"
+    },
+    {
+      "url": "https://csrc.nist.gov/Projects/SSDF",
+      "owner": "Nice Code maintainers",
+      "reviewedOn": "2026-12-04",
+      "reviewAfter": "2027-03-14"
+    },
+    {
+      "url": "https://csrc.nist.gov/pubs/ir/8547/final",
+      "owner": "Nice Code maintainers",
+      "reviewedOn": "2026-12-04",
+      "reviewAfter": "2027-03-14"
+    },
+    {
+      "url": "https://dart.dev/effective-dart",
+      "owner": "Nice Code maintainers",
+      "reviewedOn": "2026-08-26",
+      "reviewAfter": "2027-03-14"
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/Performance",
+      "owner": "Nice Code maintainers",
+      "reviewedOn": "2026-08-26",
+      "reviewAfter": "2027-03-14"
+    },
+    {
+      "url": "https://developers.cloudflare.com/workers/",
+      "owner": "Nice Code maintainers",
+      "reviewedOn": null,
+      "reviewAfter": "2026-12-04"
+    },
+    {
+      "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html",
+      "owner": "Nice Code maintainers",
+      "reviewedOn": "2026-08-26",
+      "reviewAfter": "2027-03-14"
+    },
+    {
+      "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/operational-excellence.html",
+      "owner": "Nice Code maintainers",
+      "reviewedOn": null,
+      "reviewAfter": "2026-12-04"
+    },
+    {
+      "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/performance-efficiency.html",
+      "owner": "Nice Code maintainers",
+      "reviewedOn": null,
+      "reviewAfter": "2026-12-04"
+    },
+    {
+      "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/reliability.html",
+      "owner": "Nice Code maintainers",
+      "reviewedOn": null,
+      "reviewAfter": "2026-12-04"
+    },
+    {
+      "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/security.html",
+      "owner": "Nice Code maintainers",
+      "reviewedOn": null,
+      "reviewAfter": "2026-12-04"
+    },
+    {
+      "url": "https://docs.spring.io/spring-boot/4.2/reference/features/logging.html",
+      "owner": "Nice Code maintainers",
+      "reviewedOn": "2026-09-14",
+      "reviewAfter": "2027-03-14"
+    },
+    {
+      "url": "https://docs.spring.io/spring-boot/reference/",
+      "owner": "Nice Code maintainers",
+      "reviewedOn": "2026-09-14",
+      "reviewAfter": "2027-03-14"
+    },
+    {
+      "url": "https://docs.spring.io/spring-boot/reference/actuator/",
+      "owner": "Nice Code maintainers",
+      "reviewedOn": null,
+      "reviewAfter": "2026-12-04"
+    },
+    {
+      "url": "https://docs.spring.io/spring-boot/reference/actuator/observability.html",
+      "owner": "Nice Code maintainers",
+      "reviewedOn": null,
+      "reviewAfter": "2026-12-04"
+    },
+    {
+      "url": "https://docs.spring.io/spring-boot/reference/features/external-config.html",
+      "owner": "Nice Code maintainers",
+      "reviewedOn": null,
+      "reviewAfter": "2026-12-04"
+    },
+    {
+      "url": "https://docs.spring.io/spring-boot/reference/testing/",
+      "owner": "Nice Code maintainers",
+      "reviewedOn": null,
+      "reviewAfter": "2026-12-04"
+    },
+    {
+      "url": "https://docs.spring.io/spring-boot/reference/using/build-systems.html",
+      "owner": "Nice Code maintainers",
+      "reviewedOn": null,
+      "reviewAfter": "2026-12-04"
+    },
+    {
+      "url": "https://docs.spring.io/spring/reference/core/beans/annotation-config.html",
+      "owner": "Nice Code maintainers",
+      "reviewedOn": null,
+      "reviewAfter": "2026-12-04"
+    },
+    {
+      "url": "https://eng.uber.com/",
+      "owner": "Nice Code maintainers",
+      "reviewedOn": "2026-09-14",
+      "reviewAfter": "2027-03-14"
+    },
+    {
+      "url": "https://engineering.atspotify.com/2013/02/in-praise-of-boring-technology",
+      "owner": "Nice Code maintainers",
+      "reviewedOn": null,
+      "reviewAfter": "2026-12-04"
+    },
+    {
+      "url": "https://engineering.atspotify.com/2023/4/spotifys-shift-to-a-fleet-first-mindset-part-1",
+      "owner": "Nice Code maintainers",
+      "reviewedOn": "2026-09-14",
+      "reviewAfter": "2027-03-14"
+    },
+    {
+      "url": "https://engineering.atspotify.com/java-linking",
+      "owner": "Nice Code maintainers",
+      "reviewedOn": "2026-09-14",
+      "reviewAfter": "2027-03-14"
+    },
+    {
+      "url": "https://engineering.fb.com/2022/10/24/android/android-java-kotlin-migration/",
+      "owner": "Nice Code maintainers",
+      "reviewedOn": null,
+      "reviewAfter": "2026-12-04"
+    },
+    {
+      "url": "https://engineering.fb.com/2024/12/18/android/translating-java-to-kotlin-at-scale/",
+      "owner": "Nice Code maintainers",
+      "reviewedOn": "2026-09-14",
+      "reviewAfter": "2027-03-14"
+    },
+    {
+      "url": "https://engineering.linkedin.com/play/play-framework-linkedin",
+      "owner": "Nice Code maintainers",
+      "reviewedOn": "2026-09-14",
+      "reviewAfter": "2027-03-14"
+    },
+    {
+      "url": "https://engineering.salesforce.com/flaky-tests-and-how-to-avoid-them-25b84b756f60/",
+      "owner": "Nice Code maintainers",
+      "reviewedOn": "2026-09-14",
+      "reviewAfter": "2027-03-14"
+    },
+    {
+      "url": "https://engineering.salesforce.com/troubleshoot-memory-issues-in-your-java-apps-719b1d0f9b78/",
+      "owner": "Nice Code maintainers",
+      "reviewedOn": null,
+      "reviewAfter": "2026-12-04"
+    },
+    {
+      "url": "https://www.slf4j.org/faq.html#logging_performance",
+      "owner": "Nice Code maintainers",
+      "reviewedOn": null,
+      "reviewAfter": "2026-12-04"
+    },
+    {
+      "url": "https://github.com/munificent/game-programming-patterns/blob/master/book/design-patterns-revisited.markdown",
+      "owner": "Nice Code maintainers",
+      "reviewedOn": "2026-09-14",
+      "reviewAfter": "2027-03-14"
+    },
+    {
+      "url": "https://github.com/sayanmohsin/nice-code",
+      "owner": "Nice Code maintainers",
+      "reviewedOn": null,
+      "reviewAfter": "2026-12-04"
+    },
+    {
+      "url": "https://github.com/sayanmohsin/nice-code/blob/main/patterns/java-company-practices.md",
+      "owner": "Nice Code maintainers",
+      "reviewedOn": null,
+      "reviewAfter": "2026-12-04"
+    },
+    {
+      "url": "https://github.com/uber/NullAway",
+      "owner": "Nice Code maintainers",
+      "reviewedOn": "2026-09-14",
+      "reviewAfter": "2027-03-14"
+    },
+    {
+      "url": "https://github.com/VoltAgent/awesome-design-md",
+      "owner": "Nice Code maintainers",
+      "reviewedOn": null,
+      "reviewAfter": "2026-12-04",
+      "revisionUrl": "https://api.github.com/repos/VoltAgent/awesome-design-md/commits/HEAD",
+      "revision": "dd50aa80080529ed23ef8e5a908e3fbd298ce625"
+    },
+    {
+      "url": "https://go.dev/wiki/CodeReviewComments",
+      "owner": "Nice Code maintainers",
+      "reviewedOn": "2026-08-26",
+      "reviewAfter": "2027-03-14"
+    },
+    {
+      "url": "https://google.github.io/eng-practices/",
+      "owner": "Nice Code maintainers",
+      "reviewedOn": "2026-08-26",
+      "reviewAfter": "2027-03-14"
+    },
+    {
+      "url": "https://google.github.io/eng-practices/review/reviewer/looking-for.html",
+      "owner": "Nice Code maintainers",
+      "reviewedOn": null,
+      "reviewAfter": "2026-12-04"
+    },
+    {
+      "url": "https://google.github.io/eng-practices/review/reviewer/standard.html",
+      "owner": "Nice Code maintainers",
+      "reviewedOn": null,
+      "reviewAfter": "2026-12-04"
+    },
+    {
+      "url": "https://google.github.io/styleguide/javaguide.html",
+      "owner": "Nice Code maintainers",
+      "reviewedOn": "2026-09-14",
+      "reviewAfter": "2027-03-14"
+    },
+    {
+      "url": "https://google.github.io/styleguide/tsguide.html",
+      "owner": "Nice Code maintainers",
+      "reviewedOn": "2026-08-26",
+      "reviewAfter": "2027-03-14"
+    },
+    {
+      "url": "https://microsoft.github.io/rust-guidelines/guidelines/ai/",
+      "owner": "Nice Code maintainers",
+      "reviewedOn": null,
+      "reviewAfter": "2026-12-04"
+    },
+    {
+      "url": "https://microsoft.github.io/rust-guidelines/guidelines/correctness/",
+      "owner": "Nice Code maintainers",
+      "reviewedOn": null,
+      "reviewAfter": "2026-12-04"
+    },
+    {
+      "url": "https://microsoft.github.io/rust-guidelines/guidelines/index.html",
+      "owner": "Nice Code maintainers",
+      "reviewedOn": "2026-08-26",
+      "reviewAfter": "2027-03-14"
+    },
+    {
+      "url": "https://microsoft.github.io/rust-guidelines/guidelines/libs/interop/",
+      "owner": "Nice Code maintainers",
+      "reviewedOn": null,
+      "reviewAfter": "2026-12-04"
+    },
+    {
+      "url": "https://microsoft.github.io/rust-guidelines/guidelines/libs/ux/",
+      "owner": "Nice Code maintainers",
+      "reviewedOn": null,
+      "reviewAfter": "2026-12-04"
+    },
+    {
+      "url": "https://microsoft.github.io/rust-guidelines/guidelines/performance/",
+      "owner": "Nice Code maintainers",
+      "reviewedOn": null,
+      "reviewAfter": "2026-12-04"
+    },
+    {
+      "url": "https://microsoft.github.io/rust-guidelines/guidelines/universal/",
+      "owner": "Nice Code maintainers",
+      "reviewedOn": null,
+      "reviewAfter": "2026-12-04"
+    },
+    {
+      "url": "https://netflixtechblog.com/https-medium-com-netflix-techblog-simone-a-distributed-simulation-service-b2c85131ca1b",
+      "owner": "Nice Code maintainers",
+      "reviewedOn": "2026-09-14",
+      "reviewAfter": "2027-03-14"
+    },
+    {
+      "url": "https://owasp.org/projects/top-ten/",
+      "owner": "Nice Code maintainers",
+      "reviewedOn": "2026-12-04",
+      "reviewAfter": "2027-03-14"
+    },
+    {
+      "url": "https://react.dev/learn/thinking-in-react",
+      "owner": "Nice Code maintainers",
+      "reviewedOn": null,
+      "reviewAfter": "2026-12-04"
+    },
+    {
+      "url": "https://react.dev/reference/rules",
+      "owner": "Nice Code maintainers",
+      "reviewedOn": "2026-08-26",
+      "reviewAfter": "2027-03-14"
+    },
+    {
+      "url": "https://refactoring.guru/design-patterns/java",
+      "owner": "Nice Code maintainers",
+      "reviewedOn": "2026-09-14",
+      "reviewAfter": "2027-03-14"
+    },
+    {
+      "url": "https://spring.io/blog/2026/01/13/spring-ai-generic-agent-skills/",
+      "owner": "Nice Code maintainers",
+      "reviewedOn": null,
+      "reviewAfter": "2026-12-04"
+    },
+    {
+      "url": "https://spring.io/guides/gs/testing-web/",
+      "owner": "Nice Code maintainers",
+      "reviewedOn": "2026-09-14",
+      "reviewAfter": "2027-03-14"
+    },
+    {
+      "url": "https://vercel.com/blog/introducing-react-best-practices",
+      "owner": "Nice Code maintainers",
+      "reviewedOn": "2026-08-26",
+      "reviewAfter": "2027-03-14"
+    },
+    {
+      "url": "https://vercel.com/design/guidelines",
+      "owner": "Nice Code maintainers",
+      "reviewedOn": null,
+      "reviewAfter": "2026-12-04"
+    },
+    {
+      "url": "https://www.digitalocean.com/community/tutorials/java-design-patterns-example-tutorial",
+      "owner": "Nice Code maintainers",
+      "reviewedOn": "2026-09-14",
+      "reviewAfter": "2027-03-14"
+    }
+  ]
+}
