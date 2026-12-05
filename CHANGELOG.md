@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.1](https://github.com/sayanmohsin/nice-code/compare/v0.4.0...v0.4.1) (2026-12-05)
+
+
+### Bug Fixes
+
+* grant required OSV workflow permissions ([0cfae0c](https://github.com/sayanmohsin/nice-code/commit/0cfae0c0c8c4b5434dc34472db7e0648313e3b92))
+
 ## [0.4.0](https://github.com/sayanmohsin/nice-code/compare/v0.3.3...v0.4.0) (2026-12-05)
 
 
