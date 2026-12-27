@@ -265,5 +265,15 @@ jobs:
         env:
           VERSION: ${{ needs.release-please.outputs.version }}
         run: |
-          test "$(npm view "@sayanmohsin/nice-code@$VERSION" version)" = "$VERSION"
-          test "$(npm view @sayanmohsin/nice-code dist-tags.latest)" = "$VERSION"
+          for attempt in $(seq 1 40); do
+            version=$(npm view "@sayanmohsin/nice-code@$VERSION" version --prefer-online 2>/dev/null || true)
+            latest=$(npm view @sayanmohsin/nice-code dist-tags.latest --prefer-online 2>/dev/null || true)
+            if [[ "$version" == "$VERSION" && "$latest" == "$VERSION" ]]; then
+              echo "Verified $VERSION and latest on npm"
+              exit 0
+            fi
+            echo "Waiting for npm registry visibility (attempt $attempt)"
+            sleep 15
+          done
+          echo "npm did not expose the requested version and latest tag within the wait period" >&2
+          exit 1
