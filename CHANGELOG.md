@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.0](https://github.com/sayanmohsin/nice-code/compare/v0.4.2...v0.5.0) (2026-12-27)
+
+
+### Features
+
+* document product documentation governance ([ee41cae](https://github.com/sayanmohsin/nice-code/commit/ee41cae41bf25f55fee1e30bc264fb7c31e4ddd3))
+
 ## [0.4.2](https://github.com/sayanmohsin/nice-code/compare/v0.4.1...v0.4.2) (2026-12-27)
 
 
