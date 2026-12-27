@@ -90,7 +90,7 @@ jobs:
           - target: x86_64-apple-darwin
             runner: macos-15-intel
           - target: aarch64-apple-darwin
-            runner: macos-15
+            runner: macos-15-intel
           - target: x86_64-pc-windows-msvc
             runner: windows-latest
     runs-on: ${{ matrix.runner }}
@@ -138,35 +138,76 @@ jobs:
           name: engine-${{ matrix.target }}
           path: release/*
 
+  prepare-package:
+    name: Validate release package
+    needs: [release-please, build]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: v${{ needs.release-please.outputs.version }}
+          path: package-source
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          path: artifacts
+          pattern: engine-*
+      - name: Verify binaries and checksums
+        env:
+          VERSION: ${{ needs.release-please.outputs.version }}
+        run: node scripts/prepare-release.mjs artifacts validated "$VERSION"
+      - name: Pack and test the tagged package
+        env:
+          VERSION: ${{ needs.release-please.outputs.version }}
+        run: |
+          npm pack ./package-source --pack-destination validated
+          node scripts/test-release-package.mjs validated "$VERSION"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: validated-release
+          path: validated/*
+          if-no-files-found: error
+
   github-release:
     name: Publish GitHub Release
-    needs: [release-please, build]
+    needs: [release-please, prepare-package]
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
-          path: artifacts
-      - name: Prepare release assets
-        run: |
-          mkdir release
-          find artifacts -type f ! -name 'checksum-*' -exec cp {} release/ \;
-          find artifacts -type f -name 'checksum-*' -exec cat {} \; | sort -k2 > release/checksums.txt
-      - name: Create or update GitHub Release
+          name: validated-release
+          path: validated
+      - name: Publish missing release assets
         env:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ needs.release-please.outputs.version }}
+          GH_REPO: ${{ github.repository }}
         run: |
-          if gh release view "v$VERSION" --repo sayanmohsin/nice-code >/dev/null 2>&1; then
-            gh release upload "v$VERSION" --repo sayanmohsin/nice-code release/* --clobber
-          else
-            gh release create "v$VERSION" --repo sayanmohsin/nice-code release/* --title "v$VERSION" --generate-notes
+          if ! gh release view "v$VERSION" >/dev/null 2>&1; then
+            gh release create "v$VERSION" --verify-tag --title "v$VERSION" --generate-notes
           fi
+          mkdir existing
+          gh release view "v$VERSION" --json assets --jq '.assets[].name' > existing/names
+          for file in validated/nice-code-engine-* validated/checksums.txt; do
+            name=$(basename "$file")
+            if grep -Fxq "$name" existing/names; then
+              gh release download "v$VERSION" --pattern "$name" --dir existing
+              cmp "$file" "existing/$name"
+            else
+              gh release upload "v$VERSION" "$file"
+            fi
+          done
 
   npm-publish:
     name: Publish npm package
-    needs: [release-please, github-release]
+    needs: [release-please, github-release, prepare-package]
     if: needs.release-please.outputs.release_created == 'true' || needs.release-please.outputs.retry == 'true'
     runs-on: ubuntu-latest
     permissions:
@@ -175,21 +216,35 @@ jobs:
     environment:
       name: npm-publish
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          ref: v${{ needs.release-please.outputs.version }}
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: 24
-          cache: npm
-          cache-dependency-path: package-lock.json
           registry-url: https://registry.npmjs.org
-      - name: Publish if missing
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: validated-release
+          path: validated
+      - name: Publish validated package if missing
         env:
           VERSION: ${{ needs.release-please.outputs.version }}
         run: |
-          if npm view "@sayanmohsin/nice-code@$VERSION" version >/dev/null 2>&1; then
-            echo "@sayanmohsin/nice-code@$VERSION already exists"
+          package=$(find validated -maxdepth 1 -name '*.tgz' -print)
+          test -f "$package"
+          if npm view "@sayanmohsin/nice-code@$VERSION" version > /tmp/npm-version 2>/tmp/npm-error; then
+            grep -Fxq "$VERSION" /tmp/npm-version
+            expected=$(npm view "@sayanmohsin/nice-code@$VERSION" dist.integrity)
+            actual=$(node -e 'const fs=require("fs"), c=require("crypto"); console.log("sha512-"+c.createHash("sha512").update(fs.readFileSync(process.argv[1])).digest("base64"))' "$package")
+            test "$expected" = "$actual"
+            echo "Version $VERSION is already published with matching integrity"
+          elif grep -q E404 /tmp/npm-error; then
+            npm publish "$package" --provenance --access public
           else
-            npm publish --provenance --access public
+            cat /tmp/npm-error >&2
+            exit 1
           fi
+      - name: Verify npm version and latest tag
+        env:
+          VERSION: ${{ needs.release-please.outputs.version }}
+        run: |
+          test "$(npm view "@sayanmohsin/nice-code@$VERSION" version)" = "$VERSION"
+          test "$(npm view @sayanmohsin/nice-code dist-tags.latest)" = "$VERSION"
