@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.2](https://github.com/sayanmohsin/nice-code/compare/v0.4.1...v0.4.2) (2026-12-27)
+
+
+### Bug Fixes
+
+* improve async analysis and refresh dependencies ([df55fd3](https://github.com/sayanmohsin/nice-code/commit/df55fd3adcb84dc012763e8f606aa41c8076e38b))
+
 ## [0.4.1](https://github.com/sayanmohsin/nice-code/compare/v0.4.0...v0.4.1) (2026-12-05)
 
 
