@@ -157,6 +157,25 @@ jobs:
         with:
           path: artifacts
           pattern: engine-*
+      - name: Reuse published release assets when available
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          VERSION: ${{ needs.release-please.outputs.version }}
+        run: |
+          if gh release view "v$VERSION" --json assets --jq '.assets[].name' > /tmp/asset-names; then
+            if grep -Fxq checksums.txt /tmp/asset-names; then
+              mkdir published
+              gh release download "v$VERSION" --pattern checksums.txt --pattern 'nice-code-engine-*' --dir published
+              node scripts/restore-release.mjs published artifacts
+            elif grep -q '^nice-code-engine-' /tmp/asset-names; then
+              echo 'Release contains binaries without a checksum manifest' >&2
+              exit 1
+            fi
+          else
+            echo 'Release lookup failed' >&2
+            exit 1
+          fi
       - name: Verify binaries and checksums
         env:
           VERSION: ${{ needs.release-please.outputs.version }}
@@ -228,7 +247,7 @@ jobs:
         env:
           VERSION: ${{ needs.release-please.outputs.version }}
         run: |
-          package=$(find validated -maxdepth 1 -name '*.tgz' -print)
+          package=$(realpath "$(find validated -maxdepth 1 -name '*.tgz' -print)")
           test -f "$package"
           if npm view "@sayanmohsin/nice-code@$VERSION" version > /tmp/npm-version 2>/tmp/npm-error; then
             grep -Fxq "$VERSION" /tmp/npm-version
