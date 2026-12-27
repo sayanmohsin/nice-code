@@ -55,6 +55,10 @@ export default defineConfig({
             { text: "Project integration", link: "/project-integration" },
             { text: "Skills", link: "/skills" },
             { text: "Agent integration", link: "/agent-integration" },
+            {
+              text: "Documentation governance",
+              link: "/documentation-governance",
+            },
             { text: "Configuration", link: "/configuration" },
             { text: "Baselines", link: "/baselines" },
             { text: "Output formats", link: "/output-formats" },

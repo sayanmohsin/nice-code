@@ -3,6 +3,10 @@
 Pull requests run the fast validation gate. Pushes to `main` run the complete
 Rust, launcher, package, security, documentation, and full-scan checks.
 
+For integrating apps, run project-owned documentation validation in CI
+alongside Nice Code. The [governance guide](./documentation-governance.md)
+separates reliable structural checks from findings that need human review.
+
 ## Committed changes and comparison history
 
 In GitHub Actions, `--ci` automatically chooses a comparison from the event:

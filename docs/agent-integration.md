@@ -23,3 +23,8 @@ For a new repository, agents can begin with `nice-code advise --project .`.
 The advisor reports detected ecosystems, the generic recommended skill, and missing
 project guidance. `nice-code init --project .` previews setup files, while
 `--apply` is required to create them. Existing design guidance is preserved.
+
+When an agent changes product behavior, use the
+[documentation governance guide](./documentation-governance.md) to update the
+owning spec and maturity evidence. Run the project's documentation checks as
+well as Nice Code's review.

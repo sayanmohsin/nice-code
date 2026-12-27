@@ -76,6 +76,14 @@ nice-code skills list
 
 The initializer does not overwrite existing guidance. A `.nice-code.json` file can set profiles, ignored paths, severity overrides, and narrow exceptions. Baselines help teams adopt checks gradually. See [configuration](https://sayanmohsin.github.io/nice-code/configuration), [baselines](https://sayanmohsin.github.io/nice-code/baselines), and [agent integration](https://sayanmohsin.github.io/nice-code/agent-integration).
 
+## Keep product documentation current
+
+For each app, link product capabilities, current maturity and evidence, and
+detailed feature requirements to their owning documents. Update them with
+behavior changes, preserve historical evidence, and review stale plans.
+Use project documentation checks alongside Nice Code's code review. See the
+[documentation governance guide](https://sayanmohsin.github.io/nice-code/documentation-governance).
+
 ## Contributing
 
 The Rust engine owns discovery, analysis, and reporting. Node.js runs the launcher; Bun supports development scripts. Building the engine requires Rust 1.90 or newer. From a checkout:

@@ -74,7 +74,7 @@ const guides = [
   },
   {
     label: "Work with your agent",
-    detail: "Pair concise findings with focused guidance.",
+    detail: "Pair focused reviews with current feature documentation.",
     link: "/agent-integration",
     category: "AGENT WORKFLOWS",
   },
@@ -315,8 +315,8 @@ FAIL AP-LOG-001 src/auth.ts:24 severity=critical category=logging :: Log express
           <p class="nc-eyebrow">PICK YOUR STARTING POINT</p>
           <h2 id="guides-heading">Make it part of your workflow.</h2>
         </div>
-        <a class="nc-text-link" :href="withBase('/cli')"
-          >CLI reference <span aria-hidden="true">↗</span></a
+        <a class="nc-text-link" :href="withBase('/documentation-governance')"
+          >Documentation governance <span aria-hidden="true">↗</span></a
         >
       </div>
       <div class="nc-guide-grid">

@@ -30,6 +30,11 @@ Keep product-specific design decisions in `DESIGN.md`. Nice Code's bundled
 skills provide reusable agent guidance; they do not replace a project's own
 visual identity.
 
+For product documentation ownership and lifecycle across apps, follow the
+[documentation governance guide](./documentation-governance.md). Route agents
+to the owning specs and tracker from `AGENTS.md`, and run project-owned
+documentation checks when behavior changes.
+
 Project checks use safe declarative rules and must use `CUSTOM-` IDs. Markdown skills can declare
 checks in front matter, so teams do not need to hand-author JSON. Project resources are advisory
 only and are never treated as part of Nice Code's package-owned knowledge base.
