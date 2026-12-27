@@ -1,8 +1,16 @@
 diff --git a/dist/node/chunk-D3CUZ4fa.js b/dist/node/chunk-D3CUZ4fa.js
-index fcc35e8af6f0178bd475a90d3e51efdb0d80d2c5..5565c03e030b46e90c49e63eaee68b697415ba00 100644
 --- a/dist/node/chunk-D3CUZ4fa.js
 +++ b/dist/node/chunk-D3CUZ4fa.js
-@@ -45110,15 +45110,11 @@ async function createVitePressPlugin(siteConfig, ssr = false, pageToHashMap, cli
+@@ -13,7 +13,7 @@
+ import require$$0$5, { resolve as resolve$1, parse as parse$4, basename, posix as posix$2, join as join$1 } from 'path';
+ import require$$0$2, { inspect } from 'util';
+ import { tmpdir } from 'os';
+-import { normalizePath, loadConfigFromFile, createLogger, mergeConfig as mergeConfig$1, searchForWorkspaceRoot, build as build$1, transformWithEsbuild, createServer as createServer$1 } from 'vite';
++import { normalizePath, loadConfigFromFile, createLogger, mergeConfig as mergeConfig$1, searchForWorkspaceRoot, build as build$1, minify as minifyInlineScript, createServer as createServer$1 } from 'vite';
+ import require$$0$4 from 'stream';
+ import require$$2 from 'readline';
+ import require$$3 from 'url';
+@@ -45110,15 +45110,11 @@
            if (isPageChunk(chunk)) {
              const hash = chunk.fileName.match(hashRE)[1];
              pageToHashMap[chunk.name.toLowerCase()] = hash;
@@ -22,3 +30,18 @@ index fcc35e8af6f0178bd475a90d3e51efdb0d80d2c5..5565c03e030b46e90c49e63eaee68b69
              chunk.code = chunk.code.replace(staticRestoreRE, "");
            }
          }
+@@ -49521,9 +49517,11 @@
+       const openTag = `<${tag}${renderAttrs(attrs)}>`;
+       if (tag !== "link" && tag !== "meta") {
+         if (tag === "script" && (attrs.type === undefined || attrs.type.includes("javascript"))) {
+-          innerHTML = (await transformWithEsbuild(innerHTML, "inline-script.js", {
+-            minify: true
+-          })).code.trim();
++          const result = await minifyInlineScript("inline-script.js", innerHTML);
++          if (result.errors.length) {
++            throw new Error(`Failed to minify inline script: ${result.errors.map((error) => error.message).join("; ")}`);
++          }
++          innerHTML = result.code.trim();
+         }
+         return `${openTag}${innerHTML}</${tag}>`;
+       } else {

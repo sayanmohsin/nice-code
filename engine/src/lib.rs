@@ -4,6 +4,7 @@ use tree_sitter::{Language, Node, Parser};
 #[derive(Default)]
 pub struct SyntaxInfo {
     pub has_errors: bool,
+    pub tree: Option<tree_sitter::Tree>,
     pub test_ranges: Vec<Range<usize>>,
 }
 
@@ -102,11 +103,13 @@ impl SyntaxParser {
         let Some(tree) = self.parser.parse(source, None) else {
             return SyntaxInfo {
                 has_errors: true,
+                tree: None,
                 test_ranges: Vec::new(),
             };
         };
         let mut info = SyntaxInfo {
             has_errors: tree.root_node().has_error(),
+            tree: Some(tree.clone()),
             test_ranges: Vec::new(),
         };
         if kind == LanguageKind::Rust {

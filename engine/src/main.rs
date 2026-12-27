@@ -1057,6 +1057,7 @@ struct FileContext<'a> {
     lowercase: String,
     is_test: bool,
     has_parse_errors: bool,
+    syntax_tree: Option<&'a tree_sitter::Tree>,
 }
 
 fn analyze_with_parser(path: &str, content: &str, parser: &mut SyntaxParser) -> Vec<Finding> {
@@ -1068,6 +1069,7 @@ fn analyze_with_parser(path: &str, content: &str, parser: &mut SyntaxParser) -> 
         lowercase: production.to_ascii_lowercase(),
         is_test: is_test_path(path),
         has_parse_errors: syntax.has_errors,
+        syntax_tree: syntax.tree.as_ref(),
     };
     analyze_context(&context)
 }
@@ -1123,7 +1125,8 @@ fn analyze_context(context: &FileContext<'_>) -> Vec<Finding> {
     }
     if is_js(path)
         && !is_non_production_review_context(path)
-        && let Some(line) = nearby_sequential_await_line(content)
+        && let Some(tree) = context.syntax_tree
+        && let Some(line) = nearby_sequential_await_line(tree.root_node(), content)
     {
         findings.push(finding("AP-ASYNC-001", "Likely sequential independent awaits", "async", "warning", "REVIEW", path, line, "Multiple awaits may be independent; verify dependency order and consider bounded parallelism.", "https://vercel.com/blog/introducing-react-best-practices"));
     }
@@ -1245,47 +1248,98 @@ fn is_hardcoded_secret_assignment(line: &str, lower: &str) -> bool {
     is_non_empty_literal(value) && !is_placeholder(lower)
 }
 
-fn nearby_sequential_await_line(content: &str) -> Option<usize> {
-    if content.contains("Promise.all(") {
+// Only compare adjacent simple declarations in the same statement list. This avoids
+// crossing branches, callbacks, loops, early exits, and intervening side effects.
+fn nearby_sequential_await_line(node: tree_sitter::Node<'_>, source: &str) -> Option<usize> {
+    // Do not infer execution boundaries inside parser recovery nodes or incomplete blocks.
+    if node.is_error() || node.is_missing() {
         return None;
     }
-    let candidates = content
-        .lines()
-        .enumerate()
-        .filter_map(|(index, line)| {
-            let (declaration, expression) = line.split_once("await ")?;
-            let variable = declaration.split_whitespace().nth(1).map(|name| {
-                name.trim_matches(|character: char| {
-                    !character.is_ascii_alphanumeric() && character != '_'
-                })
-            })?;
-            Some((
-                index,
-                variable.to_ascii_lowercase(),
-                expression.trim().to_string(),
-            ))
-        })
-        .collect::<Vec<_>>();
-    candidates.windows(2).find_map(|window| {
-        let first = &window[0];
-        let second = &window[1];
-        if second.0 - first.0 > 8 || await_is_dependent(first, second) {
+    if node.kind() == "statement_block" {
+        let open = node.child(0)?;
+        let close = node.child(node.child_count().checked_sub(1)?)?;
+        if open.kind() != "{" || close.kind() != "}" || open.is_missing() || close.is_missing() {
             return None;
         }
-        Some(second.0 + 1)
-    })
+    }
+    if matches!(node.kind(), "program" | "statement_block") {
+        let mut cursor = node.walk();
+        let statements = node
+            .named_children(&mut cursor)
+            .filter(|child| child.kind() != "comment")
+            .collect::<Vec<_>>();
+        for pair in statements.windows(2) {
+            if let (Some((name, first)), Some((_, second))) = (
+                simple_await_declaration(pair[0], source),
+                simple_await_declaration(pair[1], source),
+            ) && pair[1]
+                .start_position()
+                .row
+                .saturating_sub(pair[0].start_position().row)
+                <= 8
+                && !contains_identifier(second, source, name)
+                && !contains_identifier(first, source, "Promise")
+                && !contains_identifier(second, source, "Promise")
+            {
+                return Some(pair[1].start_position().row + 1);
+            }
+        }
+    }
+    let mut cursor = node.walk();
+    node.named_children(&mut cursor)
+        .find_map(|child| nearby_sequential_await_line(child, source))
 }
 
-fn await_is_dependent(first: &(usize, String, String), second: &(usize, String, String)) -> bool {
-    let second_source = second.2.to_ascii_lowercase();
-    let references_first = second_source
-        .split(|character: char| !character.is_ascii_alphanumeric() && character != '_')
-        .any(|token| token == first.1);
-    references_first
-        || (first.2.contains("fetch(")
-            && [".json(", ".text(", ".arraybuffer("]
-                .iter()
-                .any(|method| second_source.contains(method)))
+fn simple_await_declaration<'tree, 'source>(
+    statement: tree_sitter::Node<'tree>,
+    source: &'source str,
+) -> Option<(&'source str, tree_sitter::Node<'tree>)> {
+    if statement.has_error()
+        || !matches!(
+            statement.kind(),
+            "lexical_declaration" | "variable_declaration"
+        )
+    {
+        return None;
+    }
+    let mut cursor = statement.walk();
+    let declarations = statement.named_children(&mut cursor).collect::<Vec<_>>();
+    if declarations.len() != 1 || declarations[0].kind() != "variable_declarator" {
+        return None;
+    }
+    let name = declarations[0].child_by_field_name("name")?;
+    let value = declarations[0].child_by_field_name("value")?;
+    if name.kind() != "identifier" || value.kind() != "await_expression" {
+        return None;
+    }
+    let call = value.named_child(0)?;
+    if call.kind() != "call_expression" || has_nested_execution(call) {
+        return None;
+    }
+    Some((&source[name.byte_range()], call))
+}
+
+// Nested callbacks or awaits may run at a different time or have their own ordering.
+fn has_nested_execution(node: tree_sitter::Node<'_>) -> bool {
+    if matches!(
+        node.kind(),
+        "await_expression" | "arrow_function" | "function_expression" | "generator_function"
+    ) {
+        return true;
+    }
+    let mut cursor = node.walk();
+    node.named_children(&mut cursor).any(has_nested_execution)
+}
+
+fn contains_identifier(node: tree_sitter::Node<'_>, source: &str, name: &str) -> bool {
+    if matches!(node.kind(), "identifier" | "shorthand_property_identifier")
+        && &source[node.byte_range()] == name
+    {
+        return true;
+    }
+    let mut cursor = node.walk();
+    node.named_children(&mut cursor)
+        .any(|child| contains_identifier(child, source, name))
 }
 
 fn is_non_empty_literal(value: &str) -> bool {
@@ -1800,6 +1854,166 @@ mod tests {
             &mut parser,
         );
         assert!(findings.iter().any(|f| f.id == "AP-ASYNC-001"));
+    }
+
+    #[test]
+    fn async_execution_boundary_regressions() {
+        let cases = [
+            (
+                "thingd branches",
+                "async function run() {\n if (full) {\n return jsonResult(await getHandoff(db, id));\n }\n return jsonResult(await readHandoffBrief(db, id, item_id));\n}",
+                false,
+            ),
+            (
+                "thingd methods",
+                "class Store {\n async listJobs() {\n const jobs = await this.callTool('list');\n return jobs;\n }\n async listDeadJobs() {\n const jobs = await this.callTool('dead');\n return jobs;\n }\n}",
+                false,
+            ),
+            (
+                "nearby functions",
+                "async function a() { const x = await one(); }\nasync function b() { const y = await two(); }",
+                false,
+            ),
+            (
+                "callbacks",
+                "items.map(async () => { const x = await one(); });\nitems.map(async () => { const y = await two(); });",
+                false,
+            ),
+            (
+                "if else",
+                "async function f() {\n if (condition) { const x = await one(); } else { const y = await two(); }\n}",
+                false,
+            ),
+            (
+                "dependent",
+                "async function f() {\n const x = await one();\n const y = await two(x);\n}",
+                false,
+            ),
+            (
+                "member dependency",
+                "async function f() {\n const x = await one();\n const y = await x.next();\n}",
+                false,
+            ),
+            (
+                "object shorthand dependency",
+                "async function f() {\n const x = await one();\n const y = await two({ x });\n}",
+                false,
+            ),
+            (
+                "intervening statement",
+                "async function f() {\n const x = await one();\n update(x);\n const y = await two();\n}",
+                false,
+            ),
+            (
+                "nested callback",
+                "async function f() {\n const x = await one(() => work());\n const y = await two();\n}",
+                false,
+            ),
+            (
+                "destructuring",
+                "async function f() {\n const { x } = await one();\n const y = await two();\n}",
+                false,
+            ),
+            (
+                "promise batch",
+                "async function f() {\n const x = await Promise.all([one(), two()]);\n const y = await three();\n}",
+                false,
+            ),
+            (
+                "comment between",
+                "async function f() {\n const x = await one();\n // independent\n const y = await two();\n}",
+                true,
+            ),
+            (
+                "independent",
+                "async function f() {\n const x = await one();\n const y = await two();\n}",
+                true,
+            ),
+            (
+                "unrelated promise all",
+                "async function other() { await Promise.all([one(), two()]); }\nasync function f() {\n const x = await one();\n const y = await two();\n}",
+                true,
+            ),
+        ];
+        for (label, source, expected) in cases {
+            let findings = analyze_with_parser("src/a.ts", source, &mut SyntaxParser::new());
+            assert_eq!(
+                findings.iter().any(|f| f.id == "AP-ASYNC-001"),
+                expected,
+                "{label}"
+            );
+        }
+    }
+
+    #[test]
+    fn async_rule_supports_js_ts_and_tsx_and_skips_parse_errors() {
+        let source = "async function f() {\n const x = await one();\n const y = await two();\n}";
+        for path in [
+            "src/a.js",
+            "src/a.jsx",
+            "src/a.mjs",
+            "src/a.cjs",
+            "src/a.ts",
+            "src/a.tsx",
+        ] {
+            let findings = analyze_with_parser(path, source, &mut SyntaxParser::new());
+            assert!(findings.iter().any(|f| f.id == "AP-ASYNC-001"), "{path}");
+        }
+        let findings = analyze_with_parser(
+            "src/a.ts",
+            "async function f() {\n const x = await one();\n const y = await two();\n @@@",
+            &mut SyntaxParser::new(),
+        );
+        assert!(!findings.iter().any(|f| f.id == "AP-ASYNC-001"));
+    }
+
+    #[test]
+    fn async_rule_handles_local_parse_errors_conservatively() {
+        let cases = [
+            (
+                "other method import type",
+                "class Store {\n async list() { const jobs = await this.callTool('list'); return jobs; }\n async dead() { const jobs = await this.callTool('dead'); return jobs; }\n async put(objects: import(\"../types.js\").MemoryObject[]) {}\n async run() {\n const x = await one();\n const y = await two();\n }\n}",
+                true,
+            ),
+            (
+                "other method no sequential work",
+                "class Store {\n async list() { const jobs = await this.callTool('list'); return jobs; }\n async dead() { const jobs = await this.callTool('dead'); return jobs; }\n async put(objects: import(\"../types.js\").MemoryObject[]) {}\n}",
+                false,
+            ),
+            (
+                "other method dependent",
+                "class Store {\n async put(objects: import(\"../types.js\").MemoryObject[]) {}\n async run() {\n const x = await one();\n const y = await two(x);\n }\n}",
+                false,
+            ),
+            (
+                "error in declaration",
+                "async function run() {\n const x = await one(@@@);\n const y = await two();\n}",
+                false,
+            ),
+            (
+                "error between statements",
+                "async function run() {\n const x = await one();\n @@@;\n const y = await two();\n}",
+                false,
+            ),
+            (
+                "missing block terminator",
+                "async function run() {\n const x = await one();\n const y = await two();",
+                false,
+            ),
+        ];
+        for (label, source, expected) in cases {
+            let mut parser = SyntaxParser::new();
+            assert!(
+                parser.inspect("src/a.ts", source).has_errors,
+                "fixture must exercise parse errors: {label}"
+            );
+            let findings = analyze_with_parser("src/a.ts", source, &mut parser);
+            assert_eq!(
+                findings.iter().any(|f| f.id == "AP-ASYNC-001"),
+                expected,
+                "{label}"
+            );
+        }
     }
 
     #[test]
