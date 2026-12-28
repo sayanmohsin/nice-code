@@ -34,6 +34,7 @@ test("packed scoped npm package works in a consumer project", () => {
   const packed = Array.isArray(packResult) ? packResult[0] : packResult["@sayanmohsin/nice-code"];
   assert.equal(packed.name, "@sayanmohsin/nice-code");
   assert.equal(packed.version, JSON.parse(readFileSync(join(root, "package.json"), "utf8")).version);
+  assert.ok(packed.files.some((file) => file.path === "docs/documentation-governance.md"));
 
   run("npm", [
     "install",

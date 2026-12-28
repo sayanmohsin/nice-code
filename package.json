@@ -30,6 +30,7 @@
     "scripts/knowledge.mjs",
     "scripts/rules.mjs",
     "scripts/review-context.mjs",
+    "docs/documentation-governance.md",
     "knowledge/",
     "patterns/",
     "sources/",

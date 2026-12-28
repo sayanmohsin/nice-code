@@ -34,7 +34,7 @@ task. Expand to full modules when investigation needs more context. For simple c
 from project instructions directly when additional guidance would add little.
 
 For UI work, consult the project's `DESIGN.md` and relevant design guidance. For documentation
-ownership or lifecycle work, consult the [documentation governance guide](https://sayanmohsin.github.io/nice-code/documentation-governance).
+ownership or lifecycle work, consult the [documentation governance guide](../../docs/documentation-governance.md).
 Read additional project context when needed to understand behavior and verify the change.
 
 ## Project rules
