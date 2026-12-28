@@ -1,6 +1,6 @@
 {
   "name": "@sayanmohsin/nice-code",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Source-backed engineering guardrails for reliable software development",
   "repository": {
     "type": "git",
@@ -30,6 +30,7 @@
     "scripts/knowledge.mjs",
     "scripts/rules.mjs",
     "scripts/review-context.mjs",
+    "docs/documentation-governance.md",
     "knowledge/",
     "patterns/",
     "sources/",

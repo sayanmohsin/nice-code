@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.1](https://github.com/sayanmohsin/nice-code/compare/v0.5.0...v0.5.1) (2026-12-28)
+
+
+### Bug Fixes
+
+* reduce review context and benchmark agent costs ([526f921](https://github.com/sayanmohsin/nice-code/commit/526f92146de9508de42c01685eea7aa33521aa68))
+
 ## [0.5.0](https://github.com/sayanmohsin/nice-code/compare/v0.4.2...v0.5.0) (2026-12-27)
 
 
