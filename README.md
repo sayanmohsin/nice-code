@@ -63,6 +63,16 @@ On GitHub Actions, Nice Code detects the comparison base for pull requests and b
 
 The runner needs Node.js 20 or newer. For another CI service, or to override automatic detection, pass `--base <commit>`. If the comparison cannot be determined reliably, Nice Code stops with a setup error. CI mode also runs available project-native tools; see the [CI guide](https://sayanmohsin.github.io/nice-code/ci) for comparison rules, SARIF output, and scheduled scans.
 
+CI checks run locally without an AI model. Developers can use the
+[agent skill](docs/agent-integration.md) for contextual review. The
+[CI guide](docs/ci.md#optional-ai-review-in-ci) explains how a separate,
+optional AI review job could work and how to track token usage.
+See the [review pilot](docs/agent-review-pilot-results.md) and
+[selective loading evaluation](docs/selective-loading-evaluation.md) for
+measured results and limitations.
+The [review cost benchmark](docs/review-cost-benchmark.md) compares normal,
+current and compact agent reviews and explains how to reproduce the measurements.
+
 ## Configure your project
 
 Use the advisor to discover relevant guidance and preview project setup:

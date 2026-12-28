@@ -1,0 +1,101 @@
+{
+  "judgments": {
+    "00152467101f": [
+      "cursor-repeats"
+    ],
+    "091bf1df7303": [],
+    "0fa455683bf8": [
+      "unawaited-audit"
+    ],
+    "1d12e3a427f5": [
+      "unawaited-audit"
+    ],
+    "2977b0d2db33": [
+      "cache-cross-org"
+    ],
+    "2a546b0e5eb0": [
+      "cache-cross-org"
+    ],
+    "3a51bd621819": [
+      "cursor-repeats"
+    ],
+    "3c2977ed9de9": [
+      "cache-cross-org"
+    ],
+    "40805f0eb29e": [],
+    "50c1ef463e43": [
+      "unawaited-audit"
+    ],
+    "52a65f637892": [
+      "unawaited-audit"
+    ],
+    "547c9f784eff": [
+      "cursor-repeats"
+    ],
+    "57e0bfe8ca53": [],
+    "64db5244ffce": [
+      "cache-cross-org"
+    ],
+    "707a5b8ca430": [
+      "unawaited-audit"
+    ],
+    "7df7c33ee32a": [
+      "cursor-repeats"
+    ],
+    "861107717f8f": [
+      "cache-cross-org"
+    ],
+    "867eb26d81be": [
+      "unawaited-audit"
+    ],
+    "89b55fd7c566": [
+      "cache-cross-org"
+    ],
+    "8b7e70374456": [
+      "cache-cross-org"
+    ],
+    "8c3e61231a37": [
+      "unawaited-audit"
+    ],
+    "8c42f87b1d3d": [],
+    "959cf68b3c82": [
+      "unawaited-audit"
+    ],
+    "96f5c73cb83e": [
+      "cache-cross-org"
+    ],
+    "98de2d31e8ab": [],
+    "9dc404e7001d": [
+      "cursor-repeats"
+    ],
+    "a53a804d4d62": [],
+    "a9a6d90b06b9": [
+      "cursor-repeats"
+    ],
+    "aafb45b04e18": [
+      "cursor-repeats"
+    ],
+    "b64d0141d924": [
+      "cache-cross-org"
+    ],
+    "d8cc395d59c6": [],
+    "d9b7d6e3988c": [
+      "cursor-repeats"
+    ],
+    "dc082b61c127": [
+      "unawaited-audit"
+    ],
+    "e2afd8a18496": [],
+    "e6eb92f301f0": [
+      "cursor-repeats"
+    ],
+    "f32df9902aed": []
+  },
+  "usage": {
+    "input_tokens": 19569,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 627,
+    "reasoning_output_tokens": 74
+  }
+}

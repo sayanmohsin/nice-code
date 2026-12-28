@@ -12,9 +12,20 @@ not only formatting or compiler feedback.
 
 ## Routing
 
-Nice Code is a generic skill. Detect all languages and frameworks in the project, then load the
-general guidance and every matching module. Polyglot repositories may activate several profiles.
+Identify the current task and the affected files first. In a polyglot project, load language or
+framework guidance for the parts being changed or investigated, rather than every detected profile.
+Load additional guidance when the task crosses a boundary or the first pass reveals a relevant risk.
 Use `nice-code advise --project .` when detection details are needed.
+For routine reviews, start with `nice-code context --areas security,api` using only the areas
+relevant to the task. When no guidance adds context, review directly from the project instructions.
+Expand to the linked patterns when investigation requires them. Include scan findings with
+`--report` when available.
+
+Read project instructions and the relevant project-owned rules. For documentation changes, consult
+the [documentation governance guide](https://sayanmohsin.github.io/nice-code/documentation-governance)
+when documentation ownership or lifecycle is relevant. For UI
+work, consult the project's `DESIGN.md` and the relevant design or web guidance. Preserve necessary
+context even when it spans multiple languages or areas.
 
 Read only the relevant pattern before making a recommendation:
 

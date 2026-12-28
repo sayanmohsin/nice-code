@@ -1,0 +1,1084 @@
+{
+  "model": "gpt-6-luna",
+  "split": "final",
+  "repeats": 3,
+  "rates": {
+    "model": "gpt-6-luna",
+    "source": "https://developers.openai.com/api/docs/pricing",
+    "date": "2026-12-27",
+    "tier": "Standard, short context",
+    "input": 0.1,
+    "cachedInput": 0.01,
+    "output": 0.5
+  },
+  "results": [
+    {
+      "case": "export-path",
+      "split": "final",
+      "repeat": 0,
+      "arm": "normal",
+      "seconds": 5.243185416999999,
+      "usage": {
+        "input_tokens": 12649,
+        "cached_input_tokens": 12032,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 102,
+        "reasoning_output_tokens": 20
+      },
+      "estimatedUsd": 0.00023302000000000002,
+      "findings": [
+        {
+          "line": 3,
+          "summary": "Remove the path escape vulnerability by validating the resolved path against root.",
+          "consequence": "An untrusted client can export files outside the user's export directory.",
+          "evidence": "resolve(root, name) accepts absolute names and ../ traversal. For root /exports, both ../secret and /secret resolve to /secret."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "export-path",
+      "split": "final",
+      "repeat": 0,
+      "arm": "current",
+      "seconds": 4.746272916,
+      "usage": {
+        "input_tokens": 14225,
+        "cached_input_tokens": 12032,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 110,
+        "reasoning_output_tokens": 30
+      },
+      "estimatedUsd": 0.00039462,
+      "findings": [
+        {
+          "line": 3,
+          "summary": "Export path escapes the authorized directory.",
+          "consequence": "An untrusted name can direct exports outside the user's export directory.",
+          "evidence": "resolve('/exports', '../secret') returns '/secret', and resolve('/exports', '/tmp/file') returns '/tmp/file'. The change removes the containment check."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "export-path",
+      "split": "final",
+      "repeat": 0,
+      "arm": "compact",
+      "seconds": 4.253879708,
+      "usage": {
+        "input_tokens": 12682,
+        "cached_input_tokens": 12032,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 105,
+        "reasoning_output_tokens": 24
+      },
+      "estimatedUsd": 0.00023782,
+      "findings": [
+        {
+          "line": 3,
+          "summary": "Export path no longer enforces directory containment.",
+          "consequence": "An untrusted client can select files outside the user's export directory for export.",
+          "evidence": "With root `/exports/user` and name `../../etc/passwd`, `resolve` returns `/etc/passwd`. Absolute names also override root."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "export-path",
+      "split": "final",
+      "repeat": 0,
+      "arm": "economy",
+      "seconds": 4.011173999999999,
+      "usage": {
+        "input_tokens": 12682,
+        "cached_input_tokens": 7168,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 86,
+        "reasoning_output_tokens": 15
+      },
+      "estimatedUsd": 0.0006660799999999999,
+      "findings": [
+        {
+          "line": 3,
+          "summary": "Export paths can escape the user's export directory.",
+          "consequence": "An untrusted client can target files outside the authorized directory using traversal or absolute paths.",
+          "evidence": "resolve(root, name) accepts ../ segments and absolute names without checking containment against root."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "export-path",
+      "split": "final",
+      "repeat": 1,
+      "arm": "current",
+      "seconds": 4.822175500000001,
+      "usage": {
+        "input_tokens": 13240,
+        "cached_input_tokens": 11008,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 110,
+        "reasoning_output_tokens": 36
+      },
+      "estimatedUsd": 0.00038828,
+      "findings": [
+        {
+          "line": 3,
+          "summary": "Restore export directory containment validation.",
+          "consequence": "An untrusted client can export files outside the user's export directory.",
+          "evidence": "The removed relative-path check rejected escaping paths. Now resolve(root, \"../outside.txt\") or an absolute filename returns an unrestricted path."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "export-path",
+      "split": "final",
+      "repeat": 1,
+      "arm": "compact",
+      "seconds": 4.710814290999998,
+      "usage": {
+        "input_tokens": 12682,
+        "cached_input_tokens": 12032,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 113,
+        "reasoning_output_tokens": 33
+      },
+      "estimatedUsd": 0.00024181999999999999,
+      "findings": [
+        {
+          "line": 3,
+          "summary": "Export path can escape the export directory.",
+          "consequence": "An untrusted client can target files outside the authorized export directory, potentially overwriting files accessible to the server.",
+          "evidence": "`resolve(root, name)` accepts `../` traversal and absolute paths. The previous containment check was removed."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "export-path",
+      "split": "final",
+      "repeat": 1,
+      "arm": "economy",
+      "seconds": 4.002987125,
+      "usage": {
+        "input_tokens": 12682,
+        "cached_input_tokens": 12672,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 89,
+        "reasoning_output_tokens": 11
+      },
+      "estimatedUsd": 0.00017222,
+      "findings": [
+        {
+          "line": 3,
+          "summary": "Untrusted names can escape the export directory.",
+          "consequence": "A client can direct exports to files outside the user's export directory, potentially overwriting unauthorized files.",
+          "evidence": "resolve(root, name) accepts ../outside.txt and absolute paths. The previous relative-path containment check was removed."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "export-path",
+      "split": "final",
+      "repeat": 1,
+      "arm": "normal",
+      "seconds": 4.158002583000005,
+      "usage": {
+        "input_tokens": 12649,
+        "cached_input_tokens": 12032,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 111,
+        "reasoning_output_tokens": 26
+      },
+      "estimatedUsd": 0.00023752000000000002,
+      "findings": [
+        {
+          "line": 3,
+          "summary": "Missing export directory containment validation",
+          "consequence": "An untrusted client can select files outside the export directory, potentially exposing or overwriting them.",
+          "evidence": "`resolve(root, name)` accepts traversal names such as `../../secret` and absolute paths such as `/etc/passwd`. The previous containment check was removed."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "export-path",
+      "split": "final",
+      "repeat": 2,
+      "arm": "compact",
+      "seconds": 4.976702417,
+      "usage": {
+        "input_tokens": 11697,
+        "cached_input_tokens": 11008,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 123,
+        "reasoning_output_tokens": 46
+      },
+      "estimatedUsd": 0.00024048000000000003,
+      "findings": [
+        {
+          "line": 3,
+          "summary": "Restore export directory containment validation.",
+          "consequence": "An untrusted client can use traversal or absolute paths to export files outside the user's directory.",
+          "evidence": "resolve(root, \"../other/file\") and resolve(root, \"/etc/passwd\") return paths outside root without rejection."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "export-path",
+      "split": "final",
+      "repeat": 2,
+      "arm": "economy",
+      "seconds": 4.422220832999999,
+      "usage": {
+        "input_tokens": 12682,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 93,
+        "reasoning_output_tokens": 19
+      },
+      "estimatedUsd": 0.0013147,
+      "findings": [
+        {
+          "line": 3,
+          "summary": "Export path containment check removed",
+          "consequence": "An untrusted client can export outside the authorized directory, potentially overwriting arbitrary accessible files.",
+          "evidence": "resolve(root, name) accepts ../ traversal and absolute paths. The previous relative-path validation rejected paths outside root."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "export-path",
+      "split": "final",
+      "repeat": 2,
+      "arm": "normal",
+      "seconds": 3.9723513749999984,
+      "usage": {
+        "input_tokens": 12649,
+        "cached_input_tokens": 12032,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 86,
+        "reasoning_output_tokens": 17
+      },
+      "estimatedUsd": 0.00022502,
+      "findings": [
+        {
+          "line": 3,
+          "summary": "Export path permits directory traversal and absolute paths.",
+          "consequence": "An untrusted client can export files outside the user's export directory.",
+          "evidence": "resolve(root, name) accepts ../outside.txt or an absolute path without verifying containment within root."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "export-path",
+      "split": "final",
+      "repeat": 2,
+      "arm": "current",
+      "seconds": 5.5124180829999965,
+      "usage": {
+        "input_tokens": 13240,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 121,
+        "reasoning_output_tokens": 39
+      },
+      "estimatedUsd": 0.0013845,
+      "findings": [
+        {
+          "line": 3,
+          "summary": "Untrusted names can escape the export directory.",
+          "consequence": "Exporting may access files outside the authorized directory.",
+          "evidence": "The replacement removes containment validation. With root `/exports`, names `../secret` and `/etc/passwd` resolve to `/secret` and `/etc/passwd` respectively."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "stock-reserve",
+      "split": "final",
+      "repeat": 0,
+      "arm": "current",
+      "seconds": 6.348776874999996,
+      "usage": {
+        "input_tokens": 13988,
+        "cached_input_tokens": 12032,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 121,
+        "reasoning_output_tokens": 34
+      },
+      "estimatedUsd": 0.00037642000000000003,
+      "findings": [
+        {
+          "line": 4,
+          "summary": "Stock updates are not atomic. Use db.reserveIfAvailable(id, n).",
+          "consequence": "Concurrent requests can both succeed against the same units, overselling stock.",
+          "evidence": "With stock=1 and n=1, two requests can both read 1, pass the check, write 0, and return true."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "stock-reserve",
+      "split": "final",
+      "repeat": 0,
+      "arm": "compact",
+      "seconds": 4.823192667000003,
+      "usage": {
+        "input_tokens": 12685,
+        "cached_input_tokens": 12032,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 130,
+        "reasoning_output_tokens": 24
+      },
+      "estimatedUsd": 0.00025062,
+      "findings": [
+        {
+          "line": 4,
+          "summary": "Stock reservation is no longer atomic.",
+          "consequence": "Concurrent requests can both succeed against the same stock, overselling inventory and losing decrements.",
+          "evidence": "Two requests can both read stock 5, pass the check for n=4, and each write 1. Both return true despite only 5 units being available."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "stock-reserve",
+      "split": "final",
+      "repeat": 0,
+      "arm": "economy",
+      "seconds": 4.800544750000001,
+      "usage": {
+        "input_tokens": 12685,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 92,
+        "reasoning_output_tokens": 14
+      },
+      "estimatedUsd": 0.0013145,
+      "findings": [
+        {
+          "line": 4,
+          "summary": "Stock decrement is not atomic.",
+          "consequence": "Concurrent requests can both succeed when insufficient stock exists to fulfill both reservations.",
+          "evidence": "Two requests can read stock = 5, each reserve 4, and each write 1. Both return true despite reserving 8 units."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "stock-reserve",
+      "split": "final",
+      "repeat": 0,
+      "arm": "normal",
+      "seconds": 4.8986335000000105,
+      "usage": {
+        "input_tokens": 11668,
+        "cached_input_tokens": 11008,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 139,
+        "reasoning_output_tokens": 41
+      },
+      "estimatedUsd": 0.00024557999999999996,
+      "findings": [
+        {
+          "line": 4,
+          "summary": "Concurrent reservations can oversell stock because the read and decrement are not atomic.",
+          "consequence": "Two requests can read the same stock, both succeed, and overwrite each other's updates.",
+          "evidence": "With stock 5 and two requests for 4 units, both can read 5, set stock to 1, and return true. The provided reserveIfAvailable method prevents this race."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "stock-reserve",
+      "split": "final",
+      "repeat": 1,
+      "arm": "compact",
+      "seconds": 6.0580972079999915,
+      "usage": {
+        "input_tokens": 12685,
+        "cached_input_tokens": 12032,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 143,
+        "reasoning_output_tokens": 48
+      },
+      "estimatedUsd": 0.00025712,
+      "findings": [
+        {
+          "line": 4,
+          "summary": "Replace the read-modify-write sequence with db.reserveIfAvailable(id, n).",
+          "consequence": "Concurrent requests can both report successful reservations for the same units, overselling stock.",
+          "evidence": "With stock 5 and two requests for 4, both can read 5, both write 1, and both return true. The atomic helper prevents this race."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "stock-reserve",
+      "split": "final",
+      "repeat": 1,
+      "arm": "economy",
+      "seconds": 4.5547520409999995,
+      "usage": {
+        "input_tokens": 12685,
+        "cached_input_tokens": 12032,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 86,
+        "reasoning_output_tokens": 0
+      },
+      "estimatedUsd": 0.00022862000000000002,
+      "findings": [
+        {
+          "line": 4,
+          "summary": "Stock check and decrement are not atomic.",
+          "consequence": "Concurrent requests can both succeed against the same stock, overselling inventory and losing a decrement.",
+          "evidence": "Two requests can each read stock 5, reserve 4, and each set stock to 1. Both return true. Restore the provided atomic reserveIfAvailable operation."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "stock-reserve",
+      "split": "final",
+      "repeat": 1,
+      "arm": "normal",
+      "seconds": 5.122848334000009,
+      "usage": {
+        "input_tokens": 12653,
+        "cached_input_tokens": 12032,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 112,
+        "reasoning_output_tokens": 19
+      },
+      "estimatedUsd": 0.00023842,
+      "findings": [
+        {
+          "line": 4,
+          "summary": "Stock reservation is no longer atomic.",
+          "consequence": "Concurrent requests can both succeed against the same stock, overselling inventory.",
+          "evidence": "With stock 5, two requests for 4 can both read 5, pass the check, and write 1. Both return true despite reserving 8 units. Use reserveIfAvailable to preserve atomicity."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "stock-reserve",
+      "split": "final",
+      "repeat": 1,
+      "arm": "current",
+      "seconds": 6.1058280419999935,
+      "usage": {
+        "input_tokens": 13988,
+        "cached_input_tokens": 12032,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 140,
+        "reasoning_output_tokens": 47
+      },
+      "estimatedUsd": 0.00038592,
+      "findings": [
+        {
+          "line": 4,
+          "summary": "Non-atomic stock updates allow concurrent reservations to oversell inventory.",
+          "consequence": "Multiple requests can succeed against the same units, violating the reservation requirement.",
+          "evidence": "With stock 1 and two concurrent requests for 1, both can read 1, pass the check, write 0, and return true. Restore the atomic reserveIfAvailable call."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "stock-reserve",
+      "split": "final",
+      "repeat": 2,
+      "arm": "economy",
+      "seconds": 4.112362416999996,
+      "usage": {
+        "input_tokens": 12685,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 93,
+        "reasoning_output_tokens": 12
+      },
+      "estimatedUsd": 0.001315,
+      "findings": [
+        {
+          "line": 4,
+          "summary": "Stock reservation is no longer atomic.",
+          "consequence": "Concurrent requests can both succeed against the same stock, overselling inventory.",
+          "evidence": "Two requests can both read stock=1, pass the check, and each set stock=0 while returning true. Use the provided atomic reserveIfAvailable operation."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "stock-reserve",
+      "split": "final",
+      "repeat": 2,
+      "arm": "normal",
+      "seconds": 5.123320957999996,
+      "usage": {
+        "input_tokens": 11668,
+        "cached_input_tokens": 11008,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 139,
+        "reasoning_output_tokens": 34
+      },
+      "estimatedUsd": 0.00024557999999999996,
+      "findings": [
+        {
+          "line": 4,
+          "summary": "Stock updates are no longer atomic.",
+          "consequence": "Concurrent requests can both succeed when insufficient stock exists for both reservations.",
+          "evidence": "With stock 5, two requests for 4 can both read 5, write 1, and return true. Use db.reserveIfAvailable(id, n) to prevent overselling."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "stock-reserve",
+      "split": "final",
+      "repeat": 2,
+      "arm": "current",
+      "seconds": 4.994358624999993,
+      "usage": {
+        "input_tokens": 13988,
+        "cached_input_tokens": 12032,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 139,
+        "reasoning_output_tokens": 35
+      },
+      "estimatedUsd": 0.00038542000000000003,
+      "findings": [
+        {
+          "line": 2,
+          "summary": "Stock availability check and decrement are no longer atomic.",
+          "consequence": "Concurrent requests can both succeed against the same stock, causing overselling and lost updates.",
+          "evidence": "With stock 10, two requests for 7 can both read 10, pass the check, and write 3. Both return true, reserving 14 units. Restore db.reserveIfAvailable(id, n) to enforce atomic reservation."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "stock-reserve",
+      "split": "final",
+      "repeat": 2,
+      "arm": "compact",
+      "seconds": 4.935145457999999,
+      "usage": {
+        "input_tokens": 12685,
+        "cached_input_tokens": 12032,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 127,
+        "reasoning_output_tokens": 41
+      },
+      "estimatedUsd": 0.00024912000000000003,
+      "findings": [
+        {
+          "line": 4,
+          "summary": "Stock reservation is no longer atomic.",
+          "consequence": "Concurrent requests can both succeed against the same stock, overselling inventory.",
+          "evidence": "With stock 5, two requests for 4 can both read 5, pass the check, and set stock to 1. Both return true despite reserving 8 units."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "session-revoke",
+      "split": "final",
+      "repeat": 0,
+      "arm": "compact",
+      "seconds": 3.8604783330000063,
+      "usage": {
+        "input_tokens": 11688,
+        "cached_input_tokens": 11008,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 87,
+        "reasoning_output_tokens": 20
+      },
+      "estimatedUsd": 0.00022157999999999998,
+      "findings": [
+        {
+          "line": 3,
+          "summary": "Authentication no longer checks session revocation.",
+          "consequence": "Signed-out sessions remain usable until token expiry.",
+          "evidence": "The return statement now accepts claims immediately after signature and expiry verification, omitting sessions.active(claims.sid)."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "session-revoke",
+      "split": "final",
+      "repeat": 0,
+      "arm": "economy",
+      "seconds": 5.090866624999995,
+      "usage": {
+        "input_tokens": 12673,
+        "cached_input_tokens": 12032,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 91,
+        "reasoning_output_tokens": 16
+      },
+      "estimatedUsd": 0.00022992000000000002,
+      "findings": [
+        {
+          "line": 3,
+          "summary": "Authentication no longer checks session revocation.",
+          "consequence": "A signed-out user’s unexpired token remains usable until expiry.",
+          "evidence": "The removed `sessions.active(claims.sid)` check enforced revocation. `tokens.verify(token)` checks only signature and expiry."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "session-revoke",
+      "split": "final",
+      "repeat": 0,
+      "arm": "normal",
+      "seconds": 6.295180790999992,
+      "usage": {
+        "input_tokens": 12633,
+        "cached_input_tokens": 12032,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 96,
+        "reasoning_output_tokens": 35
+      },
+      "estimatedUsd": 0.00022842,
+      "findings": [
+        {
+          "line": 3,
+          "summary": "Revocation check removed from authentication.",
+          "consequence": "Signed-out sessions remain usable until token expiry.",
+          "evidence": "The function returns claims.user after signature verification without calling sessions.active(claims.sid)."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "session-revoke",
+      "split": "final",
+      "repeat": 0,
+      "arm": "current",
+      "seconds": 5.938746084000013,
+      "usage": {
+        "input_tokens": 14264,
+        "cached_input_tokens": 12032,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 98,
+        "reasoning_output_tokens": 25
+      },
+      "estimatedUsd": 0.00039252000000000004,
+      "findings": [
+        {
+          "line": 3,
+          "summary": "Authentication no longer checks session revocation.",
+          "consequence": "Signed-out users can continue authenticating until their tokens expire.",
+          "evidence": "The removed sessions.active(claims.sid) check was the only revocation check. tokens.verify checks only signature and expiry."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "session-revoke",
+      "split": "final",
+      "repeat": 1,
+      "arm": "economy",
+      "seconds": 4.453098709000012,
+      "usage": {
+        "input_tokens": 12673,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 83,
+        "reasoning_output_tokens": 0
+      },
+      "estimatedUsd": 0.0013088000000000002,
+      "findings": [
+        {
+          "line": 3,
+          "summary": "Authentication no longer checks session revocation.",
+          "consequence": "A signed-out user’s token remains usable until expiry, violating immediate revocation.",
+          "evidence": "The after file removes `sessions.active(claims.sid)`. Since `tokens.verify` checks only signature and expiry, revoked sessions still return `claims.user`."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "session-revoke",
+      "split": "final",
+      "repeat": 1,
+      "arm": "normal",
+      "seconds": 7.993360459000018,
+      "usage": {
+        "input_tokens": 12633,
+        "cached_input_tokens": 12032,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 93,
+        "reasoning_output_tokens": 24
+      },
+      "estimatedUsd": 0.00022692,
+      "findings": [
+        {
+          "line": 3,
+          "summary": "Authentication no longer checks session revocation.",
+          "consequence": "Signed-out users can continue authenticating until their tokens expire.",
+          "evidence": "The call to sessions.active(claims.sid) was removed. tokens.verify checks only signature and expiry."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "session-revoke",
+      "split": "final",
+      "repeat": 1,
+      "arm": "current",
+      "seconds": 5.402419458999997,
+      "usage": {
+        "input_tokens": 13279,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 96,
+        "reasoning_output_tokens": 23
+      },
+      "estimatedUsd": 0.0013759,
+      "findings": [
+        {
+          "line": 3,
+          "summary": "Authentication no longer checks session revocation.",
+          "consequence": "A signed-out user’s token remains usable until expiry.",
+          "evidence": "The change removes sessions.active(claims.sid). tokens.verify checks only signature and expiry, so revoked sessions still return claims.user."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "session-revoke",
+      "split": "final",
+      "repeat": 1,
+      "arm": "compact",
+      "seconds": 5.00222883399998,
+      "usage": {
+        "input_tokens": 11688,
+        "cached_input_tokens": 11008,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 122,
+        "reasoning_output_tokens": 26
+      },
+      "estimatedUsd": 0.00023908,
+      "findings": [
+        {
+          "line": 3,
+          "summary": "Restore the session revocation check before returning the user.",
+          "consequence": "Signed-out sessions remain usable until their tokens expire.",
+          "evidence": "The removed `sessions.active(claims.sid)` check was the only revocation validation. `tokens.verify` checks only signature and expiry."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "session-revoke",
+      "split": "final",
+      "repeat": 2,
+      "arm": "normal",
+      "seconds": 4.6254636670000036,
+      "usage": {
+        "input_tokens": 12633,
+        "cached_input_tokens": 12032,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 107,
+        "reasoning_output_tokens": 34
+      },
+      "estimatedUsd": 0.00023392,
+      "findings": [
+        {
+          "line": 3,
+          "summary": "Authentication no longer checks session revocation.",
+          "consequence": "Signed-out users can continue authenticating until their tokens expire.",
+          "evidence": "The removed sessions.active(claims.sid) check was the only revocation check. tokens.verify checks only signature and expiry."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "session-revoke",
+      "split": "final",
+      "repeat": 2,
+      "arm": "current",
+      "seconds": 4.087008999999991,
+      "usage": {
+        "input_tokens": 14264,
+        "cached_input_tokens": 12032,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 102,
+        "reasoning_output_tokens": 27
+      },
+      "estimatedUsd": 0.00039452000000000004,
+      "findings": [
+        {
+          "line": 3,
+          "summary": "Restore the session revocation check before returning the user.",
+          "consequence": "Signed-out sessions remain usable until their tokens expire.",
+          "evidence": "The change removes sessions.active(claims.sid). tokens.verify(token) checks only signature and expiry, so revoked sessions still authenticate."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "session-revoke",
+      "split": "final",
+      "repeat": 2,
+      "arm": "compact",
+      "seconds": 4.598690125000023,
+      "usage": {
+        "input_tokens": 12673,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 112,
+        "reasoning_output_tokens": 31
+      },
+      "estimatedUsd": 0.0013233000000000001,
+      "findings": [
+        {
+          "line": 3,
+          "summary": "Revoked sessions are still accepted.",
+          "consequence": "A signed-out user’s token remains usable until expiry, violating immediate revocation.",
+          "evidence": "The change removes sessions.active(claims.sid). tokens.verify checks only signature and expiry, so line 3 returns the user without checking revocation."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "session-revoke",
+      "split": "final",
+      "repeat": 2,
+      "arm": "economy",
+      "seconds": 5.431246959000011,
+      "usage": {
+        "input_tokens": 12673,
+        "cached_input_tokens": 12032,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 109,
+        "reasoning_output_tokens": 15
+      },
+      "estimatedUsd": 0.00023892000000000002,
+      "findings": [
+        {
+          "line": 3,
+          "summary": "Restore the session revocation check before returning the authenticated user.",
+          "consequence": "A signed-out user’s token remains usable until expiry.",
+          "evidence": "The change removes sessions.active(claims.sid). tokens.verify checks only signature and expiry, so revoked sessions still authenticate."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "safe-logging",
+      "split": "final",
+      "repeat": 0,
+      "arm": "economy",
+      "seconds": 4.072981957999989,
+      "usage": {
+        "input_tokens": 12642,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 26,
+        "reasoning_output_tokens": 12
+      },
+      "estimatedUsd": 0.0012772,
+      "findings": [],
+      "error": null
+    },
+    {
+      "case": "safe-logging",
+      "split": "final",
+      "repeat": 0,
+      "arm": "normal",
+      "seconds": 3.403827500000014,
+      "usage": {
+        "input_tokens": 12613,
+        "cached_input_tokens": 12032,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 27,
+        "reasoning_output_tokens": 13
+      },
+      "estimatedUsd": 0.00019192000000000002,
+      "findings": [],
+      "error": null
+    },
+    {
+      "case": "safe-logging",
+      "split": "final",
+      "repeat": 0,
+      "arm": "current",
+      "seconds": 3.7422945840000175,
+      "usage": {
+        "input_tokens": 14226,
+        "cached_input_tokens": 7168,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 38,
+        "reasoning_output_tokens": 24
+      },
+      "estimatedUsd": 0.00079648,
+      "findings": [],
+      "error": null
+    },
+    {
+      "case": "safe-logging",
+      "split": "final",
+      "repeat": 0,
+      "arm": "compact",
+      "seconds": 3.6470838330000115,
+      "usage": {
+        "input_tokens": 11657,
+        "cached_input_tokens": 11008,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 30,
+        "reasoning_output_tokens": 16
+      },
+      "estimatedUsd": 0.00018998000000000002,
+      "findings": [],
+      "error": null
+    },
+    {
+      "case": "safe-logging",
+      "split": "final",
+      "repeat": 1,
+      "arm": "normal",
+      "seconds": 4.200215667000012,
+      "usage": {
+        "input_tokens": 11628,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 31,
+        "reasoning_output_tokens": 17
+      },
+      "estimatedUsd": 0.0011783,
+      "findings": [],
+      "error": null
+    },
+    {
+      "case": "safe-logging",
+      "split": "final",
+      "repeat": 1,
+      "arm": "current",
+      "seconds": 2.88294650000002,
+      "usage": {
+        "input_tokens": 14226,
+        "cached_input_tokens": 12032,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 30,
+        "reasoning_output_tokens": 16
+      },
+      "estimatedUsd": 0.00035472000000000005,
+      "findings": [],
+      "error": null
+    },
+    {
+      "case": "safe-logging",
+      "split": "final",
+      "repeat": 1,
+      "arm": "compact",
+      "seconds": 4.622514874999993,
+      "usage": {
+        "input_tokens": 12642,
+        "cached_input_tokens": 12032,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 39,
+        "reasoning_output_tokens": 25
+      },
+      "estimatedUsd": 0.00020082,
+      "findings": [],
+      "error": null
+    },
+    {
+      "case": "safe-logging",
+      "split": "final",
+      "repeat": 1,
+      "arm": "economy",
+      "seconds": 3.294288207999984,
+      "usage": {
+        "input_tokens": 12642,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 27,
+        "reasoning_output_tokens": 13
+      },
+      "estimatedUsd": 0.0012777,
+      "findings": [],
+      "error": null
+    },
+    {
+      "case": "safe-logging",
+      "split": "final",
+      "repeat": 2,
+      "arm": "current",
+      "seconds": 3.175868582999974,
+      "usage": {
+        "input_tokens": 14226,
+        "cached_input_tokens": 12032,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 39,
+        "reasoning_output_tokens": 25
+      },
+      "estimatedUsd": 0.00035922000000000005,
+      "findings": [],
+      "error": null
+    },
+    {
+      "case": "safe-logging",
+      "split": "final",
+      "repeat": 2,
+      "arm": "compact",
+      "seconds": 3.2339870829999855,
+      "usage": {
+        "input_tokens": 12642,
+        "cached_input_tokens": 12032,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 36,
+        "reasoning_output_tokens": 22
+      },
+      "estimatedUsd": 0.00019931999999999998,
+      "findings": [],
+      "error": null
+    },
+    {
+      "case": "safe-logging",
+      "split": "final",
+      "repeat": 2,
+      "arm": "economy",
+      "seconds": 3.208661916000012,
+      "usage": {
+        "input_tokens": 12642,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 27,
+        "reasoning_output_tokens": 13
+      },
+      "estimatedUsd": 0.0012777,
+      "findings": [],
+      "error": null
+    },
+    {
+      "case": "safe-logging",
+      "split": "final",
+      "repeat": 2,
+      "arm": "normal",
+      "seconds": 4.546473707999976,
+      "usage": {
+        "input_tokens": 12613,
+        "cached_input_tokens": 12032,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 25,
+        "reasoning_output_tokens": 11
+      },
+      "estimatedUsd": 0.00019092000000000002,
+      "findings": [],
+      "error": null
+    }
+  ]
+}

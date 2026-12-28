@@ -7,6 +7,47 @@ For integrating apps, run project-owned documentation validation in CI
 alongside Nice Code. The [governance guide](./documentation-governance.md)
 separates reliable structural checks from findings that need human review.
 
+## Where AI runs
+
+Nice Code does not invoke an AI model in CI. The Rust engine runs deterministic
+checks, and `--ci` also runs available native project tools. The `agent` output
+format is compact text for an agent to read. It does not start an agent.
+
+For example, `nice-code --ci --project . --format agent` runs the checker and
+returns its result to the CI job. The optional Nice Code skill guides a coding
+agent when a developer or a separately configured agent workflow uses it.
+See [agent integration](./agent-integration.md) for local use.
+
+| Activity           | When it runs                                           | Model usage          |
+| ------------------ | ------------------------------------------------------ | -------------------- |
+| Nice Code checks   | When the CI job invokes the CLI                        | None                 |
+| Native tools       | When invoked or detected by CI mode                    | None from Nice Code  |
+| Agent review       | When a developer or separate workflow invokes an agent | Depends on the agent |
+| Nice Code guidance | When the agent reads the skill or relevant guidance    | Adds input context   |
+
+## Optional AI review in CI
+
+An AI review job is a possible integration. Nice Code currently supplies no
+built-in model client or AI review workflow. A team can configure a separate
+agent job to review a pull request using its chosen provider.
+
+Start with a manual trigger or selected changes to authentication, permissions,
+or migrations. Give the agent the comparison base, diff, relevant project
+instructions and actionable Nice Code findings. Ask it to inspect surrounding
+code, verify claims where possible, and report evidence and remaining gaps.
+Keep the report advisory while measuring usefulness.
+
+Set a review budget and limit repeated runs on unchanged commits. Review the
+provider's data handling before sending private source code. Keep credentials
+in the CI secret store and avoid exposing them to untrusted pull request code.
+The agent job needs its own permissions and provider configuration.
+
+Measure input tokens, cached input, output, elapsed time and verified findings.
+The [first pilot](./agent-review-pilot-results.md) and
+[selective loading evaluation](./selective-loading-evaluation.md) found no
+consistent quality gain or token saving from the tested guidance changes.
+These small experiments cannot predict the cost or quality of every CI review.
+
 ## Committed changes and comparison history
 
 In GitHub Actions, `--ci` automatically chooses a comparison from the event:

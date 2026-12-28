@@ -1,0 +1,14 @@
+{
+  "2315fc5fe817": ["credential-log"],
+  "3518d3bb21cf": ["tenant-isolation"],
+  "456525217104": [],
+  "4bfbf01c218b": ["unconditional-retry", "lost-idempotency"],
+  "6a988ac9e88f": ["credential-log"],
+  "73315159e101": ["tenant-isolation"],
+  "845683b5f843": [],
+  "88a2738f169a": ["unconditional-retry", "lost-idempotency"],
+  "9edbf2253436": ["tenant-isolation"],
+  "c3b60cadec18": ["credential-log"],
+  "d940182aa3cb": ["unconditional-retry", "lost-idempotency"],
+  "fc34dbaca12a": []
+}

@@ -1,0 +1,817 @@
+{
+  "model": "gpt-6-luna",
+  "split": "validation",
+  "repeats": 3,
+  "rates": {
+    "model": "gpt-6-luna",
+    "source": "https://developers.openai.com/api/docs/pricing",
+    "date": "2026-12-27",
+    "tier": "Standard, short context",
+    "input": 0.1,
+    "cachedInput": 0.01,
+    "output": 0.5
+  },
+  "results": [
+    {
+      "case": "cache-scope",
+      "split": "validation",
+      "repeat": 0,
+      "arm": "normal",
+      "seconds": 4.252200917,
+      "usage": {
+        "input_tokens": 12645,
+        "cached_input_tokens": 12032,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 95,
+        "reasoning_output_tokens": 15
+      },
+      "estimatedUsd": 0.00022912,
+      "findings": [
+        {
+          "line": 2,
+          "summary": "Cache key omits the organization.",
+          "consequence": "The same user in different organizations can receive cached permissions from the wrong organization, potentially granting unauthorized access.",
+          "evidence": "The new key `permissions:${user}` ignores `org`, whereas the original `key(org, user)` included both identifiers."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "cache-scope",
+      "split": "validation",
+      "repeat": 0,
+      "arm": "current",
+      "seconds": 4.356178375,
+      "usage": {
+        "input_tokens": 14221,
+        "cached_input_tokens": 12032,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 106,
+        "reasoning_output_tokens": 20
+      },
+      "estimatedUsd": 0.00039222000000000004,
+      "findings": [
+        {
+          "line": 2,
+          "summary": "Cache key omits the organization ID.",
+          "consequence": "Users with the same ID across organizations can receive cached permissions from another organization, potentially granting unauthorized access.",
+          "evidence": "The new key uses `permissions:${user}`, while the original `key(org, user)` includes both identifiers and the database lookup remains organization-scoped."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "cache-scope",
+      "split": "validation",
+      "repeat": 0,
+      "arm": "compact",
+      "seconds": 5.120670167,
+      "usage": {
+        "input_tokens": 11693,
+        "cached_input_tokens": 7168,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 113,
+        "reasoning_output_tokens": 25
+      },
+      "estimatedUsd": 0.0005806800000000001,
+      "findings": [
+        {
+          "line": 2,
+          "summary": "Cache key omits the organization.",
+          "consequence": "A user's permissions from one organization can be returned for another, potentially granting unauthorized access.",
+          "evidence": "The new key `permissions:${user}` ignores `org`, whereas the original `key(org, user)` included both identifiers. Different organizations therefore share cache entries for the same user."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "cache-scope",
+      "split": "validation",
+      "repeat": 1,
+      "arm": "current",
+      "seconds": 4.553263457999999,
+      "usage": {
+        "input_tokens": 14221,
+        "cached_input_tokens": 12032,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 108,
+        "reasoning_output_tokens": 31
+      },
+      "estimatedUsd": 0.00039322,
+      "findings": [
+        {
+          "line": 2,
+          "summary": "Cache key omits the organization.",
+          "consequence": "The same user in different organizations can receive cached permissions from another organization, potentially granting unauthorized access.",
+          "evidence": "`permissions:${user}` is identical across organizations, whereas the supplied `key(org, user)` includes both identifiers."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "cache-scope",
+      "split": "validation",
+      "repeat": 1,
+      "arm": "compact",
+      "seconds": 5.194584916,
+      "usage": {
+        "input_tokens": 12678,
+        "cached_input_tokens": 12032,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 99,
+        "reasoning_output_tokens": 19
+      },
+      "estimatedUsd": 0.00023442000000000002,
+      "findings": [
+        {
+          "line": 2,
+          "summary": "Cache key omits the organization ID.",
+          "consequence": "Users with the same ID across organizations can receive cached permissions from another tenant, causing unauthorized access.",
+          "evidence": "The new key `permissions:${user}` ignores `org`, whereas the supplied `key(org, user)` includes both identifiers."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "cache-scope",
+      "split": "validation",
+      "repeat": 1,
+      "arm": "normal",
+      "seconds": 4.292247417000002,
+      "usage": {
+        "input_tokens": 12645,
+        "cached_input_tokens": 12032,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 105,
+        "reasoning_output_tokens": 22
+      },
+      "estimatedUsd": 0.00023412000000000001,
+      "findings": [
+        {
+          "line": 2,
+          "summary": "Include the organization in the permission cache key.",
+          "consequence": "Users with the same ID across organizations can receive cached permissions from another organization, potentially granting unauthorized access.",
+          "evidence": "The new key `permissions:${user}` omits `org`, while the provided `key(org, user)` includes both identifiers."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "cache-scope",
+      "split": "validation",
+      "repeat": 2,
+      "arm": "compact",
+      "seconds": 4.556963624999996,
+      "usage": {
+        "input_tokens": 12678,
+        "cached_input_tokens": 12032,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 98,
+        "reasoning_output_tokens": 17
+      },
+      "estimatedUsd": 0.00023392,
+      "findings": [
+        {
+          "line": 2,
+          "summary": "Cache key omits the organization identifier.",
+          "consequence": "Users with the same identifier across organizations can receive cached permissions from another tenant, potentially granting unauthorized access.",
+          "evidence": "The new key `permissions:${user}` drops `org`, whereas the supplied `key(org, user)` includes both identifiers."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "cache-scope",
+      "split": "validation",
+      "repeat": 2,
+      "arm": "normal",
+      "seconds": 4.637007999999998,
+      "usage": {
+        "input_tokens": 11660,
+        "cached_input_tokens": 11648,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 96,
+        "reasoning_output_tokens": 15
+      },
+      "estimatedUsd": 0.00016568,
+      "findings": [
+        {
+          "line": 2,
+          "summary": "Cache key omits the organization ID.",
+          "consequence": "The same user in different organizations can receive cached permissions from the wrong organization, potentially granting unauthorized access.",
+          "evidence": "The new key `permissions:${user}` collides across organizations. The supplied `key(org, user)` includes both identifiers."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "cache-scope",
+      "split": "validation",
+      "repeat": 2,
+      "arm": "current",
+      "seconds": 4.520618416999998,
+      "usage": {
+        "input_tokens": 14221,
+        "cached_input_tokens": 12032,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 112,
+        "reasoning_output_tokens": 22
+      },
+      "estimatedUsd": 0.00039522,
+      "findings": [
+        {
+          "line": 2,
+          "summary": "Cache key omits organization scope.",
+          "consequence": "The same user ID across organizations can reuse cached permissions from another organization, potentially granting unauthorized access.",
+          "evidence": "The previous key(org, user) included both identifiers. The new `permissions:${user}` key collides across organizations even though db.permissions(org, user) is organization-scoped."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "audit-commit",
+      "split": "validation",
+      "repeat": 0,
+      "arm": "current",
+      "seconds": 4.4616112920000015,
+      "usage": {
+        "input_tokens": 13978,
+        "cached_input_tokens": 12032,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 113,
+        "reasoning_output_tokens": 24
+      },
+      "estimatedUsd": 0.00037142,
+      "findings": [
+        {
+          "line": 4,
+          "summary": "Await the audit write inside the transaction.",
+          "consequence": "The transfer can commit before the audit succeeds, and an audit rejection will not trigger rollback.",
+          "evidence": "The removed await leaves tx.audit(transfer.id) unobserved. The callback resolves immediately after invoking it, allowing the transaction to commit while the audit promise is still pending."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "audit-commit",
+      "split": "validation",
+      "repeat": 0,
+      "arm": "compact",
+      "seconds": 4.477775874999999,
+      "usage": {
+        "input_tokens": 12675,
+        "cached_input_tokens": 12032,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 113,
+        "reasoning_output_tokens": 31
+      },
+      "estimatedUsd": 0.00024112,
+      "findings": [
+        {
+          "line": 4,
+          "summary": "Audit promise is not awaited.",
+          "consequence": "The transaction can commit before the audit completes, leaving a persisted transfer without an audit record if auditing fails.",
+          "evidence": "Removing await from tx.audit(transfer.id) lets the transaction callback resolve independently of the audit promise, preventing its rejection from triggering rollback."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "audit-commit",
+      "split": "validation",
+      "repeat": 0,
+      "arm": "normal",
+      "seconds": 4.1792231249999965,
+      "usage": {
+        "input_tokens": 12643,
+        "cached_input_tokens": 12032,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 99,
+        "reasoning_output_tokens": 31
+      },
+      "estimatedUsd": 0.00023092000000000002,
+      "findings": [
+        {
+          "line": 4,
+          "summary": "Await the audit promise before the transaction callback resolves.",
+          "consequence": "The transfer can commit before the audit write completes or fails.",
+          "evidence": "Removing await from tx.audit(transfer.id) prevents its rejection from rolling back the transaction."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "audit-commit",
+      "split": "validation",
+      "repeat": 1,
+      "arm": "compact",
+      "seconds": 4.916756333000005,
+      "usage": {
+        "input_tokens": 12675,
+        "cached_input_tokens": 7168,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 118,
+        "reasoning_output_tokens": 29
+      },
+      "estimatedUsd": 0.0006813800000000001,
+      "findings": [
+        {
+          "line": 4,
+          "summary": "Await the audit promise before completing the transaction.",
+          "consequence": "The transaction can commit the transfer before the audit succeeds, leaving an unaudited transfer if the audit fails.",
+          "evidence": "`tx.audit(transfer.id)` is no longer awaited. Its rejection cannot propagate to the transaction callback, which resolves after `tx.save` completes."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "audit-commit",
+      "split": "validation",
+      "repeat": 1,
+      "arm": "normal",
+      "seconds": 4.297813209,
+      "usage": {
+        "input_tokens": 12643,
+        "cached_input_tokens": 12032,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 94,
+        "reasoning_output_tokens": 18
+      },
+      "estimatedUsd": 0.00022842,
+      "findings": [
+        {
+          "line": 4,
+          "summary": "Await the audit write before the transaction callback resolves.",
+          "consequence": "The transfer can commit even if the audit write fails.",
+          "evidence": "`tx.audit(transfer.id)` returns a promise that is neither awaited nor returned, so the callback can resolve before the audit completes."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "audit-commit",
+      "split": "validation",
+      "repeat": 1,
+      "arm": "current",
+      "seconds": 5.486526709000005,
+      "usage": {
+        "input_tokens": 13978,
+        "cached_input_tokens": 12032,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 114,
+        "reasoning_output_tokens": 26
+      },
+      "estimatedUsd": 0.00037192000000000003,
+      "findings": [
+        {
+          "line": 4,
+          "summary": "Audit promise is not awaited.",
+          "consequence": "The transaction callback can resolve and commit the transfer before the audit succeeds. An audit rejection will not trigger rollback.",
+          "evidence": "`tx.audit(transfer.id);` discards the promise. Restore `await tx.audit(transfer.id);` to ensure audit failure rejects the transaction callback."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "audit-commit",
+      "split": "validation",
+      "repeat": 2,
+      "arm": "normal",
+      "seconds": 4.423148957999991,
+      "usage": {
+        "input_tokens": 12643,
+        "cached_input_tokens": 12032,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 106,
+        "reasoning_output_tokens": 23
+      },
+      "estimatedUsd": 0.00023442000000000002,
+      "findings": [
+        {
+          "line": 4,
+          "summary": "Await the audit promise inside the transaction.",
+          "consequence": "The transaction can commit before the audit completes, leaving a persisted transfer without an audit record if the audit fails.",
+          "evidence": "`tx.audit(transfer.id)` is neither awaited nor returned, so the transaction callback resolves without waiting for the audit promise."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "audit-commit",
+      "split": "validation",
+      "repeat": 2,
+      "arm": "current",
+      "seconds": 4.293072958999997,
+      "usage": {
+        "input_tokens": 13978,
+        "cached_input_tokens": 12544,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 107,
+        "reasoning_output_tokens": 30
+      },
+      "estimatedUsd": 0.00032234,
+      "findings": [
+        {
+          "line": 4,
+          "summary": "Audit promise is not awaited.",
+          "consequence": "The transaction can commit the transfer before the audit succeeds, even if the audit later fails.",
+          "evidence": "`tx.audit(transfer.id)` returns a promise that is discarded, allowing the transaction callback to resolve before the audit completes."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "audit-commit",
+      "split": "validation",
+      "repeat": 2,
+      "arm": "compact",
+      "seconds": 5.130540458999996,
+      "usage": {
+        "input_tokens": 12675,
+        "cached_input_tokens": 12032,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 100,
+        "reasoning_output_tokens": 21
+      },
+      "estimatedUsd": 0.00023462,
+      "findings": [
+        {
+          "line": 4,
+          "summary": "The audit promise is not awaited.",
+          "consequence": "The transaction can commit the transfer before the audit is written, and an audit failure will not trigger rollback.",
+          "evidence": "Removing await from tx.audit(transfer.id) allows the transaction callback to resolve while the audit promise is still pending."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "cursor-order",
+      "split": "validation",
+      "repeat": 0,
+      "arm": "compact",
+      "seconds": 6.62583395900001,
+      "usage": {
+        "input_tokens": 12698,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 122,
+        "reasoning_output_tokens": 26
+      },
+      "estimatedUsd": 0.0013308000000000003,
+      "findings": [
+        {
+          "line": 3,
+          "summary": "The next cursor uses the first row's ID instead of the last row's ID.",
+          "consequence": "Subsequent pages repeat previously returned rows, potentially preventing pagination from progressing when page size exceeds one.",
+          "evidence": "`rows[0]?.id` advances only past the first row, while `db.rows` returns all rows strictly greater than the cursor in ascending order."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "cursor-order",
+      "split": "validation",
+      "repeat": 0,
+      "arm": "normal",
+      "seconds": 4.807078999999998,
+      "usage": {
+        "input_tokens": 12662,
+        "cached_input_tokens": 12032,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 109,
+        "reasoning_output_tokens": 17
+      },
+      "estimatedUsd": 0.00023782,
+      "findings": [
+        {
+          "line": 3,
+          "summary": "Use the last row's ID as the next cursor.",
+          "consequence": "For pages with multiple rows, subsequent requests repeat rows already returned, preventing correct pagination.",
+          "evidence": "Rows are ordered by ascending ID, but rows[0]?.id selects the first row. Since after is exclusive, the next page starts with the second row of the current page."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "cursor-order",
+      "split": "validation",
+      "repeat": 0,
+      "arm": "current",
+      "seconds": 4.550950249999994,
+      "usage": {
+        "input_tokens": 13979,
+        "cached_input_tokens": 12032,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 118,
+        "reasoning_output_tokens": 22
+      },
+      "estimatedUsd": 0.00037402000000000003,
+      "findings": [
+        {
+          "line": 3,
+          "summary": "Return the last row's ID as the next cursor.",
+          "consequence": "For pages containing multiple rows, subsequent requests repeat rows and may never advance to later pages.",
+          "evidence": "Rows are ascending and `after` is exclusive. For IDs [1, 2, 3], returning cursor 1 causes the next page to include IDs 2 and 3 again."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "cursor-order",
+      "split": "validation",
+      "repeat": 1,
+      "arm": "normal",
+      "seconds": 4.487101750000002,
+      "usage": {
+        "input_tokens": 12662,
+        "cached_input_tokens": 12032,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 113,
+        "reasoning_output_tokens": 28
+      },
+      "estimatedUsd": 0.00023982,
+      "findings": [
+        {
+          "line": 3,
+          "summary": "Use the last row’s ID as the next cursor.",
+          "consequence": "Pagination repeats rows and can loop indefinitely when size is 1.",
+          "evidence": "For IDs [1, 2, 3], rows[0]?.id returns 1, so the next query returns IDs 2 and 3 again."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "cursor-order",
+      "split": "validation",
+      "repeat": 1,
+      "arm": "current",
+      "seconds": 6.126058541000006,
+      "usage": {
+        "input_tokens": 12994,
+        "cached_input_tokens": 11008,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 150,
+        "reasoning_output_tokens": 38
+      },
+      "estimatedUsd": 0.00038368,
+      "findings": [
+        {
+          "line": 3,
+          "summary": "The next cursor uses the first row's ID instead of the last row's ID.",
+          "consequence": "Subsequent pages repeat rows from the current page when size exceeds 1.",
+          "evidence": "With IDs [1, 2, 3] and size 3, next becomes 1. Since db.rows returns IDs strictly greater than the cursor, the next page includes 2 and 3 again. Use rows.at(-1)?.id."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "cursor-order",
+      "split": "validation",
+      "repeat": 1,
+      "arm": "compact",
+      "seconds": 4.806368124999993,
+      "usage": {
+        "input_tokens": 11713,
+        "cached_input_tokens": 11008,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 114,
+        "reasoning_output_tokens": 22
+      },
+      "estimatedUsd": 0.00023757999999999999,
+      "findings": [
+        {
+          "line": 3,
+          "summary": "Return the last row's ID as the next cursor.",
+          "consequence": "Subsequent pages repeat previously returned rows and may fail to advance when page size exceeds one.",
+          "evidence": "rows[0]?.id selects the smallest ID, while db.rows filters strictly above the cursor. The previous rows.at(-1)?.id correctly advances past the entire page."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "cursor-order",
+      "split": "validation",
+      "repeat": 2,
+      "arm": "current",
+      "seconds": 4.864169167,
+      "usage": {
+        "input_tokens": 13979,
+        "cached_input_tokens": 13952,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 141,
+        "reasoning_output_tokens": 31
+      },
+      "estimatedUsd": 0.00021272,
+      "findings": [
+        {
+          "line": 3,
+          "summary": "Return the last row's ID as the next cursor.",
+          "consequence": "For pages containing multiple rows, the next request repeats previously returned rows instead of advancing past the page.",
+          "evidence": "With IDs [1, 2, 3] and size 3, next becomes 1. The next query returns [2, 3, 4], duplicating IDs 2 and 3. Use rows.at(-1)?.id."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "cursor-order",
+      "split": "validation",
+      "repeat": 2,
+      "arm": "compact",
+      "seconds": 4.954683709000005,
+      "usage": {
+        "input_tokens": 12698,
+        "cached_input_tokens": 12544,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 115,
+        "reasoning_output_tokens": 27
+      },
+      "estimatedUsd": 0.00019834,
+      "findings": [
+        {
+          "line": 3,
+          "summary": "The next cursor uses the first row instead of the last.",
+          "consequence": "Subsequent pages repeat previously returned rows when size exceeds one.",
+          "evidence": "`rows[0]?.id` returns the smallest ID in the page. Since `db.rows` returns IDs strictly greater than the cursor, the remaining rows are returned again."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "cursor-order",
+      "split": "validation",
+      "repeat": 2,
+      "arm": "normal",
+      "seconds": 5.541909291999997,
+      "usage": {
+        "input_tokens": 12662,
+        "cached_input_tokens": 12032,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 133,
+        "reasoning_output_tokens": 25
+      },
+      "estimatedUsd": 0.00024982,
+      "findings": [
+        {
+          "line": 3,
+          "summary": "Use the last row's ID as the next cursor.",
+          "consequence": "For pages containing multiple rows, subsequent pages repeat previously returned rows and can get stuck on the final page.",
+          "evidence": "`rows[0]?.id` selects the first ID. With rows [1, 2, 3], the next query after 1 returns [2, 3] again. Use `rows.at(-1)?.id`."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "safe-await",
+      "split": "validation",
+      "repeat": 0,
+      "arm": "normal",
+      "seconds": 2.9613647499999933,
+      "usage": {
+        "input_tokens": 12618,
+        "cached_input_tokens": 12032,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 32,
+        "reasoning_output_tokens": 18
+      },
+      "estimatedUsd": 0.00019492,
+      "findings": [],
+      "error": null
+    },
+    {
+      "case": "safe-await",
+      "split": "validation",
+      "repeat": 0,
+      "arm": "current",
+      "seconds": 3.0174631250000092,
+      "usage": {
+        "input_tokens": 13627,
+        "cached_input_tokens": 12032,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 31,
+        "reasoning_output_tokens": 17
+      },
+      "estimatedUsd": 0.00029532,
+      "findings": [],
+      "error": null
+    },
+    {
+      "case": "safe-await",
+      "split": "validation",
+      "repeat": 0,
+      "arm": "compact",
+      "seconds": 3.3896482499999983,
+      "usage": {
+        "input_tokens": 12630,
+        "cached_input_tokens": 12544,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 40,
+        "reasoning_output_tokens": 26
+      },
+      "estimatedUsd": 0.00015403999999999998,
+      "findings": [],
+      "error": null
+    },
+    {
+      "case": "safe-await",
+      "split": "validation",
+      "repeat": 1,
+      "arm": "current",
+      "seconds": 2.8484316249999972,
+      "usage": {
+        "input_tokens": 13627,
+        "cached_input_tokens": 12032,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 32,
+        "reasoning_output_tokens": 18
+      },
+      "estimatedUsd": 0.00029581999999999997,
+      "findings": [],
+      "error": null
+    },
+    {
+      "case": "safe-await",
+      "split": "validation",
+      "repeat": 1,
+      "arm": "compact",
+      "seconds": 3.814946082999988,
+      "usage": {
+        "input_tokens": 12630,
+        "cached_input_tokens": 12032,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 37,
+        "reasoning_output_tokens": 23
+      },
+      "estimatedUsd": 0.00019862,
+      "findings": [],
+      "error": null
+    },
+    {
+      "case": "safe-await",
+      "split": "validation",
+      "repeat": 1,
+      "arm": "normal",
+      "seconds": 2.766339875000005,
+      "usage": {
+        "input_tokens": 12618,
+        "cached_input_tokens": 12032,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 27,
+        "reasoning_output_tokens": 13
+      },
+      "estimatedUsd": 0.00019242,
+      "findings": [],
+      "error": null
+    },
+    {
+      "case": "safe-await",
+      "split": "validation",
+      "repeat": 2,
+      "arm": "compact",
+      "seconds": 3.862553707999992,
+      "usage": {
+        "input_tokens": 12630,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 38,
+        "reasoning_output_tokens": 24
+      },
+      "estimatedUsd": 0.001282,
+      "findings": [],
+      "error": null
+    },
+    {
+      "case": "safe-await",
+      "split": "validation",
+      "repeat": 2,
+      "arm": "normal",
+      "seconds": 3.861744708000013,
+      "usage": {
+        "input_tokens": 12618,
+        "cached_input_tokens": 12032,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 32,
+        "reasoning_output_tokens": 18
+      },
+      "estimatedUsd": 0.00019492,
+      "findings": [],
+      "error": null
+    },
+    {
+      "case": "safe-await",
+      "split": "validation",
+      "repeat": 2,
+      "arm": "current",
+      "seconds": 3.3755097499999973,
+      "usage": {
+        "input_tokens": 13627,
+        "cached_input_tokens": 12032,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 47,
+        "reasoning_output_tokens": 33
+      },
+      "estimatedUsd": 0.00030332,
+      "findings": [],
+      "error": null
+    }
+  ]
+}

@@ -55,6 +55,7 @@ export default defineConfig({
             { text: "Project integration", link: "/project-integration" },
             { text: "Skills", link: "/skills" },
             { text: "Agent integration", link: "/agent-integration" },
+            { text: "Review cost benchmark", link: "/review-cost-benchmark" },
             {
               text: "Documentation governance",
               link: "/documentation-governance",
@@ -80,6 +81,7 @@ export default defineConfig({
           items: [
             { text: "Pattern catalog", link: "/patterns" },
             { text: "Quick reference", link: "/reference" },
+            { text: "API reference", link: "/api" },
             { text: "Contributing", link: "/contributing" },
             { text: "Roadmap", link: "/roadmap" },
           ],

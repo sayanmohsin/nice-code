@@ -7,12 +7,12 @@ license: MIT
 
 # Nice Code
 
-Use Nice Code as one generic review skill. Start with the analyzer's detected profiles, then load
-general guidance, every matching language module, every matching framework module, and the
-project's explicitly declared custom rules.
+Use Nice Code as a generic engineering skill. Identify the task and affected files, then load the
+project's relevant rules and the language, framework, and general guidance needed for that work.
+Consult additional modules when a change crosses boundaries or investigation reveals a relevant risk.
 
-Detection is additive: a polyglot repository may activate Java, TypeScript, Rust, Go, Dart, and
-framework profiles at the same time. Do not assume a project has only one language.
+Detection is additive: a polyglot repository may activate several profiles. A detected profile does
+not by itself require loading its module for every task.
 
 ## Routing
 
@@ -28,6 +28,14 @@ framework profiles at the same time. Do not assume a project has only one langua
 
 Use only relevant modules. The Rust engine remains responsible for deterministic findings; this
 skill supplies source-backed review guidance and context.
+
+For routine reviews, use `nice-code context --areas security,api` with the areas relevant to the
+task. Expand to full modules when investigation needs more context. For simple changes, review
+from project instructions directly when additional guidance would add little.
+
+For UI work, consult the project's `DESIGN.md` and relevant design guidance. For documentation
+ownership or lifecycle work, consult the [documentation governance guide](https://sayanmohsin.github.io/nice-code/documentation-governance).
+Read additional project context when needed to understand behavior and verify the change.
 
 ## Project rules
 

@@ -1,0 +1,9 @@
+{
+  "model": "gpt-6-luna",
+  "source": "https://developers.openai.com/api/docs/pricing",
+  "date": "2026-12-27",
+  "tier": "Standard, short context",
+  "input": 0.1,
+  "cachedInput": 0.01,
+  "output": 0.5
+}

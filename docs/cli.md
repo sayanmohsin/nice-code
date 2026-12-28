@@ -50,6 +50,10 @@ nice-code skills outdated --project .
 nice-code skills update --project .
 nice-code skills update --project . --apply
 
+# Print focused review guidance through the Node launcher
+nice-code context --areas security,api
+nice-code context --areas persistence,async --report nice-code-report.json
+
 # Discover or preview project guidance
 nice-code advise --project .
 nice-code advise --project . --format json
@@ -71,6 +75,8 @@ Consumer projects do not need to run them; see [knowledge and project-owned rule
 
 For the complete option list and examples, run `nice-code --help`. Use
 `nice-code --version` to confirm the installed launcher version.
+See the [API reference](./api.md) for context areas, report fields and the
+JavaScript helper.
 
 Java and Spring Boot projects are detected automatically. Use `--ci` to include the project's Maven
 or Gradle tests, with `mvnw` and `gradlew` preferred when present.

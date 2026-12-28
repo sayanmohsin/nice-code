@@ -29,6 +29,7 @@
     "scripts/project.mjs",
     "scripts/knowledge.mjs",
     "scripts/rules.mjs",
+    "scripts/review-context.mjs",
     "knowledge/",
     "patterns/",
     "sources/",
@@ -74,7 +75,8 @@
     "docs:dev": "pnpm --dir docs dev",
     "docs:build": "pnpm --dir docs build",
     "docs:format:check": "pnpm --dir docs format:check",
-    "test:node": "node --test scripts/project.test.mjs scripts/knowledge.test.mjs scripts/package.test.mjs scripts/rules.test.mjs scripts/engine.test.mjs scripts/source-review.test.mjs",
+    "test:node": "node --test scripts/project.test.mjs scripts/knowledge.test.mjs scripts/package.test.mjs scripts/rules.test.mjs scripts/engine.test.mjs scripts/source-review.test.mjs scripts/review-context.test.mjs scripts/review-benchmark-cases.test.mjs",
+    "review:benchmark": "node scripts/review-benchmark.mjs",
     "test:version": "bun test scripts/check-version.test.mts"
   }
 }

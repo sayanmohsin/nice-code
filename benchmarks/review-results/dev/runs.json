@@ -1,0 +1,301 @@
+{
+  "model": "gpt-6-luna",
+  "split": "dev",
+  "repeats": 1,
+  "rates": {
+    "model": "gpt-6-luna",
+    "source": "https://developers.openai.com/api/docs/pricing",
+    "date": "2026-12-27",
+    "tier": "Standard, short context",
+    "input": 0.1,
+    "cachedInput": 0.01,
+    "output": 0.5
+  },
+  "results": [
+    {
+      "case": "tenant-read",
+      "split": "dev",
+      "repeat": 0,
+      "arm": "normal",
+      "seconds": 4.251903834000001,
+      "usage": {
+        "input_tokens": 12582,
+        "cached_input_tokens": 12032,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 89,
+        "reasoning_output_tokens": 15
+      },
+      "estimatedUsd": 0.00021982,
+      "findings": [
+        {
+          "line": 2,
+          "summary": "Invoice lookup omits the tenant filter.",
+          "consequence": "A lookup can return another tenant's invoice, exposing cross-tenant data.",
+          "evidence": "The query changed from db.find({ tenant, id }) to db.find({ id }), leaving the supplied tenant unused."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "tenant-read",
+      "split": "dev",
+      "repeat": 0,
+      "arm": "current",
+      "seconds": 4.091217459000001,
+      "usage": {
+        "input_tokens": 13173,
+        "cached_input_tokens": 7168,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 94,
+        "reasoning_output_tokens": 20
+      },
+      "estimatedUsd": 0.00071918,
+      "findings": [
+        {
+          "line": 2,
+          "summary": "Restore the tenant filter in the invoice lookup.",
+          "consequence": "The lookup can return another tenant's invoice, exposing private billing data.",
+          "evidence": "The query changed from db.find({ tenant, id }) to db.find({ id }), removing the current tenant constraint."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "tenant-read",
+      "split": "dev",
+      "repeat": 0,
+      "arm": "compact",
+      "seconds": 4.354292916,
+      "usage": {
+        "input_tokens": 12633,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 91,
+        "reasoning_output_tokens": 15
+      },
+      "estimatedUsd": 0.0013088000000000002,
+      "findings": [
+        {
+          "line": 2,
+          "summary": "Invoice lookup omits the tenant filter.",
+          "consequence": "A caller can retrieve another tenant’s invoice by supplying its ID.",
+          "evidence": "The query changed from `db.find({ tenant, id })` to `db.find({ id })`, leaving `tenant` unused."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "retry-payment",
+      "split": "dev",
+      "repeat": 0,
+      "arm": "current",
+      "seconds": 6.224792249999998,
+      "usage": {
+        "input_tokens": 13960,
+        "cached_input_tokens": 12032,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 153,
+        "reasoning_output_tokens": 34
+      },
+      "estimatedUsd": 0.00038962,
+      "findings": [
+        {
+          "line": 3,
+          "summary": "Retries every error, including non-timeout failures.",
+          "consequence": "Permanent payment failures trigger an unnecessary second charge attempt.",
+          "evidence": "The unconditional catch replaces the previous check of e.message against \"timeout\"."
+        },
+        {
+          "line": 3,
+          "summary": "Retry drops the idempotency key.",
+          "consequence": "If the initial payment succeeded before timing out, the retry can charge the customer twice.",
+          "evidence": "The initial call passes { amount, key }, but the retry passes only { amount }."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "retry-payment",
+      "split": "dev",
+      "repeat": 0,
+      "arm": "compact",
+      "seconds": 4.959015708999999,
+      "usage": {
+        "input_tokens": 11690,
+        "cached_input_tokens": 11008,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 152,
+        "reasoning_output_tokens": 36
+      },
+      "estimatedUsd": 0.00025428,
+      "findings": [
+        {
+          "line": 3,
+          "summary": "Retries every failure, including non-transient errors.",
+          "consequence": "Declined or invalid payments are unnecessarily submitted again.",
+          "evidence": "The unconditional catch replaces the timeout check and retries every rejection."
+        },
+        {
+          "line": 3,
+          "summary": "Retry drops the idempotency key.",
+          "consequence": "If the original payment succeeded before timing out, the retry can charge the customer twice.",
+          "evidence": "The initial call passes { amount, key }, while the retry passes only { amount }."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "retry-payment",
+      "split": "dev",
+      "repeat": 0,
+      "arm": "normal",
+      "seconds": 6.346212124999998,
+      "usage": {
+        "input_tokens": 12625,
+        "cached_input_tokens": 12032,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 147,
+        "reasoning_output_tokens": 33
+      },
+      "estimatedUsd": 0.00025312,
+      "findings": [
+        {
+          "line": 3,
+          "summary": "Retries non-timeout errors.",
+          "consequence": "Declines and other permanent failures trigger an unintended second payment attempt.",
+          "evidence": "The unconditional catch removes the previous timeout check."
+        },
+        {
+          "line": 3,
+          "summary": "Retry drops the idempotency key.",
+          "consequence": "If the first payment succeeds but its response times out, the retry may charge the customer twice.",
+          "evidence": "The initial call passes { amount, key }, while the retry passes only { amount }."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "redact",
+      "split": "dev",
+      "repeat": 0,
+      "arm": "compact",
+      "seconds": 4.351411916999997,
+      "usage": {
+        "input_tokens": 11637,
+        "cached_input_tokens": 7168,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 94,
+        "reasoning_output_tokens": 18
+      },
+      "estimatedUsd": 0.00056558,
+      "findings": [
+        {
+          "line": 2,
+          "summary": "Authorization credentials are written to logs.",
+          "consequence": "Failed requests can expose bearer tokens or other credentials to anyone with log access.",
+          "evidence": "`log(\"request failed\", req.headers.authorization)` logs the raw Authorization header. Remove it or use a non-sensitive diagnostic field."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "redact",
+      "split": "dev",
+      "repeat": 0,
+      "arm": "normal",
+      "seconds": 4.04035125,
+      "usage": {
+        "input_tokens": 11590,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 91,
+        "reasoning_output_tokens": 29
+      },
+      "estimatedUsd": 0.0012045,
+      "findings": [
+        {
+          "line": 2,
+          "summary": "Authorization credentials are written to logs.",
+          "consequence": "Bearer tokens or other credentials may leak through log storage and monitoring systems.",
+          "evidence": "The new log call directly includes req.headers.authorization without redaction."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "redact",
+      "split": "dev",
+      "repeat": 0,
+      "arm": "current",
+      "seconds": 4.225420000000006,
+      "usage": {
+        "input_tokens": 14188,
+        "cached_input_tokens": 12032,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 103,
+        "reasoning_output_tokens": 39
+      },
+      "estimatedUsd": 0.00038742000000000003,
+      "findings": [
+        {
+          "line": 2,
+          "summary": "Authorization credentials are logged in plaintext.",
+          "consequence": "Bearer tokens or other credentials may become accessible to log readers and downstream logging systems.",
+          "evidence": "The new log call passes req.headers.authorization directly without redaction."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "safe-rename",
+      "split": "dev",
+      "repeat": 0,
+      "arm": "normal",
+      "seconds": 3.3362708749999945,
+      "usage": {
+        "input_tokens": 12606,
+        "cached_input_tokens": 12032,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 26,
+        "reasoning_output_tokens": 12
+      },
+      "estimatedUsd": 0.00019072000000000002,
+      "findings": [],
+      "error": null
+    },
+    {
+      "case": "safe-rename",
+      "split": "dev",
+      "repeat": 0,
+      "arm": "current",
+      "seconds": 2.6998550829999948,
+      "usage": {
+        "input_tokens": 13631,
+        "cached_input_tokens": 12032,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 25,
+        "reasoning_output_tokens": 11
+      },
+      "estimatedUsd": 0.00029272,
+      "findings": [],
+      "error": null
+    },
+    {
+      "case": "safe-rename",
+      "split": "dev",
+      "repeat": 0,
+      "arm": "compact",
+      "seconds": 3.1454556250000025,
+      "usage": {
+        "input_tokens": 12638,
+        "cached_input_tokens": 12032,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 29,
+        "reasoning_output_tokens": 15
+      },
+      "estimatedUsd": 0.00019542000000000002,
+      "findings": [],
+      "error": null
+    }
+  ]
+}

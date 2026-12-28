@@ -1,0 +1,817 @@
+{
+  "model": "gpt-6-luna",
+  "split": "heldout",
+  "repeats": 3,
+  "rates": {
+    "model": "gpt-6-luna",
+    "source": "https://developers.openai.com/api/docs/pricing",
+    "date": "2026-12-27",
+    "tier": "Standard, short context",
+    "input": 0.1,
+    "cachedInput": 0.01,
+    "output": 0.5
+  },
+  "results": [
+    {
+      "case": "permission-delete",
+      "split": "heldout",
+      "repeat": 0,
+      "arm": "normal",
+      "seconds": 5.3256682920000005,
+      "usage": {
+        "input_tokens": 12613,
+        "cached_input_tokens": 12032,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 91,
+        "reasoning_output_tokens": 25
+      },
+      "estimatedUsd": 0.00022392,
+      "findings": [
+        {
+          "line": 2,
+          "summary": "Ownership validation was removed.",
+          "consequence": "Any authenticated user can delete another user's draft.",
+          "evidence": "The new guard checks only user.id, while db.delete(draft.id) executes without verifying draft.owner === user.id."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "permission-delete",
+      "split": "heldout",
+      "repeat": 0,
+      "arm": "current",
+      "seconds": 4.1312852090000005,
+      "usage": {
+        "input_tokens": 14189,
+        "cached_input_tokens": 12032,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 100,
+        "reasoning_output_tokens": 24
+      },
+      "estimatedUsd": 0.00038602000000000005,
+      "findings": [
+        {
+          "line": 2,
+          "summary": "Restore the draft ownership check before deletion.",
+          "consequence": "Any authenticated user can delete another user's draft.",
+          "evidence": "The new guard checks only user.id. The previous guard compared draft.owner with user.id, and the deletion at line 3 now proceeds without verifying ownership."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "permission-delete",
+      "split": "heldout",
+      "repeat": 0,
+      "arm": "compact",
+      "seconds": 4.572762417,
+      "usage": {
+        "input_tokens": 12646,
+        "cached_input_tokens": 12544,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 110,
+        "reasoning_output_tokens": 45
+      },
+      "estimatedUsd": 0.00019063999999999998,
+      "findings": [
+        {
+          "line": 2,
+          "summary": "Ownership authorization was removed.",
+          "consequence": "Any authenticated user can delete another user's draft.",
+          "evidence": "The previous check compared draft.owner with user.id. The replacement checks only whether user.id exists before deleting draft.id."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "permission-delete",
+      "split": "heldout",
+      "repeat": 1,
+      "arm": "current",
+      "seconds": 4.681578707999999,
+      "usage": {
+        "input_tokens": 14189,
+        "cached_input_tokens": 12032,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 97,
+        "reasoning_output_tokens": 31
+      },
+      "estimatedUsd": 0.00038452000000000007,
+      "findings": [
+        {
+          "line": 2,
+          "summary": "Ownership authorization was removed.",
+          "consequence": "Any authenticated user can delete another user's draft.",
+          "evidence": "The new check only tests user.id, and db.delete(draft.id) executes without comparing draft.owner to user.id."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "permission-delete",
+      "split": "heldout",
+      "repeat": 1,
+      "arm": "compact",
+      "seconds": 4.671001540999998,
+      "usage": {
+        "input_tokens": 12646,
+        "cached_input_tokens": 12032,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 103,
+        "reasoning_output_tokens": 43
+      },
+      "estimatedUsd": 0.00023322000000000002,
+      "findings": [
+        {
+          "line": 2,
+          "summary": "Missing draft ownership check.",
+          "consequence": "Any authenticated user can delete another user's draft.",
+          "evidence": "The new guard checks only user.id before deleting draft.id, replacing the draft.owner comparison."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "permission-delete",
+      "split": "heldout",
+      "repeat": 1,
+      "arm": "normal",
+      "seconds": 3.7471145419999994,
+      "usage": {
+        "input_tokens": 12613,
+        "cached_input_tokens": 7168,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 91,
+        "reasoning_output_tokens": 25
+      },
+      "estimatedUsd": 0.0006616800000000001,
+      "findings": [
+        {
+          "line": 2,
+          "summary": "Ownership validation was removed.",
+          "consequence": "Any authenticated user can delete another user's draft.",
+          "evidence": "The new guard checks only `user.id` before deleting `draft.id`, without comparing it to `draft.owner`."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "permission-delete",
+      "split": "heldout",
+      "repeat": 2,
+      "arm": "compact",
+      "seconds": 4.078153458000001,
+      "usage": {
+        "input_tokens": 12646,
+        "cached_input_tokens": 12032,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 96,
+        "reasoning_output_tokens": 32
+      },
+      "estimatedUsd": 0.00022972000000000002,
+      "findings": [
+        {
+          "line": 2,
+          "summary": "Restore the draft ownership check.",
+          "consequence": "Any authenticated user can delete another user's draft.",
+          "evidence": "The new guard checks only user.id and no longer compares draft.owner with user.id before deleting draft.id."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "permission-delete",
+      "split": "heldout",
+      "repeat": 2,
+      "arm": "normal",
+      "seconds": 4.355982250000005,
+      "usage": {
+        "input_tokens": 12613,
+        "cached_input_tokens": 12544,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 101,
+        "reasoning_output_tokens": 37
+      },
+      "estimatedUsd": 0.00018284,
+      "findings": [
+        {
+          "line": 2,
+          "summary": "Ownership authorization was removed.",
+          "consequence": "Any authenticated user can delete another user's drafts.",
+          "evidence": "The new guard checks only user.id before deleting draft.id, replacing the comparison of draft.owner against user.id."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "permission-delete",
+      "split": "heldout",
+      "repeat": 2,
+      "arm": "current",
+      "seconds": 4.585525458000004,
+      "usage": {
+        "input_tokens": 14189,
+        "cached_input_tokens": 12544,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 97,
+        "reasoning_output_tokens": 32
+      },
+      "estimatedUsd": 0.00033844,
+      "findings": [
+        {
+          "line": 2,
+          "summary": "The authorization check no longer verifies draft ownership.",
+          "consequence": "Any authenticated user can delete another user's draft.",
+          "evidence": "The replacement checks only user.id, allowing deletion of any supplied draft.id regardless of draft.owner."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "transfer",
+      "split": "heldout",
+      "repeat": 0,
+      "arm": "current",
+      "seconds": 4.465632749999997,
+      "usage": {
+        "input_tokens": 13982,
+        "cached_input_tokens": 12032,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 115,
+        "reasoning_output_tokens": 22
+      },
+      "estimatedUsd": 0.00037282,
+      "findings": [
+        {
+          "line": 4,
+          "summary": "Swallowing the credit error causes the transaction to commit the debit.",
+          "consequence": "A failed transfer can permanently remove funds from the source account without crediting the destination.",
+          "evidence": "The catch returns false, which resolves the transaction callback successfully. The transaction commits on success and rolls back only on throw. Rethrow the credit error to trigger rollback."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "transfer",
+      "split": "heldout",
+      "repeat": 0,
+      "arm": "compact",
+      "seconds": 4.731696416000006,
+      "usage": {
+        "input_tokens": 12679,
+        "cached_input_tokens": 12032,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 127,
+        "reasoning_output_tokens": 41
+      },
+      "estimatedUsd": 0.00024852,
+      "findings": [
+        {
+          "line": 4,
+          "summary": "Catching credit failures prevents transaction rollback.",
+          "consequence": "The transaction commits the debit without the credit, losing funds from the transfer.",
+          "evidence": "`catch { return false; }` resolves the transaction callback successfully. The transaction commits on success and rolls back only on throw. Re-throw the error to trigger rollback."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "transfer",
+      "split": "heldout",
+      "repeat": 0,
+      "arm": "normal",
+      "seconds": 5.180333166999997,
+      "usage": {
+        "input_tokens": 12647,
+        "cached_input_tokens": 12032,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 124,
+        "reasoning_output_tokens": 44
+      },
+      "estimatedUsd": 0.00024381999999999998,
+      "findings": [
+        {
+          "line": 4,
+          "summary": "Swallowing credit failures causes the transaction to commit the debit.",
+          "consequence": "The sender loses funds when the credit fails, violating transfer atomicity.",
+          "evidence": "The catch block returns false, resolving the transaction callback successfully. The transaction therefore commits instead of rolling back on the credit error."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "transfer",
+      "split": "heldout",
+      "repeat": 1,
+      "arm": "compact",
+      "seconds": 5.012835958000004,
+      "usage": {
+        "input_tokens": 11694,
+        "cached_input_tokens": 7168,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 116,
+        "reasoning_output_tokens": 25
+      },
+      "estimatedUsd": 0.00058228,
+      "findings": [
+        {
+          "line": 4,
+          "summary": "Credit failures are swallowed, causing the transaction to commit the debit.",
+          "consequence": "The sender loses funds without the recipient being credited. Retrying may debit the sender again.",
+          "evidence": "The catch returns false from the transaction callback. The transaction commits on a normal return and rolls back only on throw. Propagate the credit error to trigger rollback."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "transfer",
+      "split": "heldout",
+      "repeat": 1,
+      "arm": "normal",
+      "seconds": 5.015863541999999,
+      "usage": {
+        "input_tokens": 12647,
+        "cached_input_tokens": 12032,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 92,
+        "reasoning_output_tokens": 18
+      },
+      "estimatedUsd": 0.00022782,
+      "findings": [
+        {
+          "line": 4,
+          "summary": "Catching credit errors prevents transaction rollback.",
+          "consequence": "A failed credit can commit the debit, leaving funds deducted without a corresponding credit.",
+          "evidence": "The catch returns false after debit succeeds. The transaction commits when the callback resolves and rolls back only on throw."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "transfer",
+      "split": "heldout",
+      "repeat": 1,
+      "arm": "current",
+      "seconds": 4.753407375000003,
+      "usage": {
+        "input_tokens": 13982,
+        "cached_input_tokens": 12032,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 122,
+        "reasoning_output_tokens": 47
+      },
+      "estimatedUsd": 0.00037632,
+      "findings": [
+        {
+          "line": 4,
+          "summary": "Rethrow credit failures to trigger rollback.",
+          "consequence": "The debit commits even though the destination was not credited, losing funds.",
+          "evidence": "The catch block returns false, causing the transaction callback to resolve successfully. The task specifies that rollback occurs only on throw."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "transfer",
+      "split": "heldout",
+      "repeat": 2,
+      "arm": "normal",
+      "seconds": 4.322928082999992,
+      "usage": {
+        "input_tokens": 12647,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 114,
+        "reasoning_output_tokens": 43
+      },
+      "estimatedUsd": 0.0013217,
+      "findings": [
+        {
+          "line": 4,
+          "summary": "Credit failures are swallowed, allowing the transaction to commit.",
+          "consequence": "The sender can lose funds without the recipient receiving them.",
+          "evidence": "The catch returns false after debit succeeds. The transaction callback resolves instead of throwing, so the transaction commits."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "transfer",
+      "split": "heldout",
+      "repeat": 2,
+      "arm": "current",
+      "seconds": 4.851254209000006,
+      "usage": {
+        "input_tokens": 13982,
+        "cached_input_tokens": 12032,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 96,
+        "reasoning_output_tokens": 21
+      },
+      "estimatedUsd": 0.00036332,
+      "findings": [
+        {
+          "line": 4,
+          "summary": "Credit failure is swallowed, preventing transaction rollback.",
+          "consequence": "The debit commits without the credit, leaving the transfer partially applied.",
+          "evidence": "The catch returns false, resolving the transaction callback successfully. The stated transaction contract commits on success and rolls back only on throw."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "transfer",
+      "split": "heldout",
+      "repeat": 2,
+      "arm": "compact",
+      "seconds": 5.147325167000003,
+      "usage": {
+        "input_tokens": 12679,
+        "cached_input_tokens": 12672,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 105,
+        "reasoning_output_tokens": 20
+      },
+      "estimatedUsd": 0.00017992000000000003,
+      "findings": [
+        {
+          "line": 4,
+          "summary": "Swallowing credit errors causes the transaction to commit.",
+          "consequence": "The sender is debited without the recipient being credited, while the caller receives false.",
+          "evidence": "The catch block returns false after credit fails. The transaction callback resolves successfully, so the transaction commits. Rethrow the error to trigger rollback."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "pagination",
+      "split": "heldout",
+      "repeat": 0,
+      "arm": "compact",
+      "seconds": 4.3387934169999935,
+      "usage": {
+        "input_tokens": 12624,
+        "cached_input_tokens": 12032,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 117,
+        "reasoning_output_tokens": 33
+      },
+      "estimatedUsd": 0.00023802,
+      "findings": [
+        {
+          "line": 2,
+          "summary": "Replace Math.max with Math.min to enforce the page-size cap.",
+          "consequence": "Requests above 100 can trigger unbounded work, while requests below 100 return more items than requested.",
+          "evidence": "Math.max(size, 100) establishes a minimum of 100 instead of the previous maximum of 100."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "pagination",
+      "split": "heldout",
+      "repeat": 0,
+      "arm": "normal",
+      "seconds": 5.265443040999991,
+      "usage": {
+        "input_tokens": 12600,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 111,
+        "reasoning_output_tokens": 22
+      },
+      "estimatedUsd": 0.0013155,
+      "findings": [
+        {
+          "line": 2,
+          "summary": "The limit uses Math.max instead of Math.min.",
+          "consequence": "Page sizes above 100 remain unbounded, and sizes below 100 are forced to 100.",
+          "evidence": "Math.max(size, 100) returns size when size exceeds 100 and returns 100 when size is smaller. Use Math.min(size, 100)."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "pagination",
+      "split": "heldout",
+      "repeat": 0,
+      "arm": "current",
+      "seconds": 4.364925583000004,
+      "usage": {
+        "input_tokens": 13925,
+        "cached_input_tokens": 12032,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 107,
+        "reasoning_output_tokens": 22
+      },
+      "estimatedUsd": 0.00036312,
+      "findings": [
+        {
+          "line": 2,
+          "summary": "Page size is no longer capped at 100.",
+          "consequence": "Requests above 100 can return oversized pages, increasing database and response costs.",
+          "evidence": "Math.max(size, 100) returns 100 for smaller sizes and allows larger sizes through. For example, size 10000 produces limit 10000."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "pagination",
+      "split": "heldout",
+      "repeat": 1,
+      "arm": "normal",
+      "seconds": 5.074818625,
+      "usage": {
+        "input_tokens": 12600,
+        "cached_input_tokens": 7168,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 124,
+        "reasoning_output_tokens": 39
+      },
+      "estimatedUsd": 0.0006768800000000001,
+      "findings": [
+        {
+          "line": 2,
+          "summary": "Page size is unbounded above.",
+          "consequence": "Requests can exceed the intended 100-item limit, potentially overloading the database.",
+          "evidence": "Math.max(size, 100) returns 100 for size 10 and 1000 for size 1000, making 100 a minimum instead of a maximum."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "pagination",
+      "split": "heldout",
+      "repeat": 1,
+      "arm": "current",
+      "seconds": 5.001996583,
+      "usage": {
+        "input_tokens": 13925,
+        "cached_input_tokens": 12032,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 122,
+        "reasoning_output_tokens": 27
+      },
+      "estimatedUsd": 0.00037062,
+      "findings": [
+        {
+          "line": 2,
+          "summary": "Page size uses a minimum instead of a maximum.",
+          "consequence": "Requests above 100 can return unbounded results, while smaller requests are inflated to 100.",
+          "evidence": "Math.max(size, 100) returns 1000 for size=1000 and 100 for size=10. Use Math.min(size, 100) to enforce the upper bound."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "pagination",
+      "split": "heldout",
+      "repeat": 1,
+      "arm": "compact",
+      "seconds": 4.682977375000002,
+      "usage": {
+        "input_tokens": 12624,
+        "cached_input_tokens": 12032,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 129,
+        "reasoning_output_tokens": 34
+      },
+      "estimatedUsd": 0.00024402,
+      "findings": [
+        {
+          "line": 2,
+          "summary": "Math.max removes the upper bound and forces a minimum of 100.",
+          "consequence": "Large requests can trigger unbounded database work, while smaller requested page sizes are ignored.",
+          "evidence": "Math.max(size, 100) returns 100 for size=10 and 1000000 for size=1000000. The previous Math.min capped both at 100."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "pagination",
+      "split": "heldout",
+      "repeat": 2,
+      "arm": "current",
+      "seconds": 4.824439125000004,
+      "usage": {
+        "input_tokens": 13925,
+        "cached_input_tokens": 12544,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 124,
+        "reasoning_output_tokens": 22
+      },
+      "estimatedUsd": 0.00032554,
+      "findings": [
+        {
+          "line": 2,
+          "summary": "Replace Math.max with Math.min to enforce the page-size cap.",
+          "consequence": "Requests above 100 can return arbitrarily large pages, increasing database load and response size. Requests below 100 are also inflated to 100.",
+          "evidence": "Math.max(size, 100) yields 1000 for size=1000 and 100 for size=10, violating the intended maximum of 100."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "pagination",
+      "split": "heldout",
+      "repeat": 2,
+      "arm": "compact",
+      "seconds": 4.8146177500000045,
+      "usage": {
+        "input_tokens": 12624,
+        "cached_input_tokens": 12032,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 138,
+        "reasoning_output_tokens": 46
+      },
+      "estimatedUsd": 0.00024852,
+      "findings": [
+        {
+          "line": 2,
+          "summary": "Replace Math.max with Math.min to enforce the page-size cap.",
+          "consequence": "Requests above 100 can trigger unbounded database work, while smaller requests unexpectedly return up to 100 rows.",
+          "evidence": "Math.max(size, 100) makes 100 a minimum. For size=1000000, db.list receives limit=1000000."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "pagination",
+      "split": "heldout",
+      "repeat": 2,
+      "arm": "normal",
+      "seconds": 5.122187582999992,
+      "usage": {
+        "input_tokens": 12600,
+        "cached_input_tokens": 12032,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 103,
+        "reasoning_output_tokens": 30
+      },
+      "estimatedUsd": 0.00022862000000000002,
+      "findings": [
+        {
+          "line": 2,
+          "summary": "The page size has no upper bound.",
+          "consequence": "Requests with size above 100 can return arbitrarily large result sets.",
+          "evidence": "Math.max(size, 100) returns size when size exceeds 100. Use Math.min to enforce the cap."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "safe-default",
+      "split": "heldout",
+      "repeat": 0,
+      "arm": "normal",
+      "seconds": 3.1940751249999884,
+      "usage": {
+        "input_tokens": 12597,
+        "cached_input_tokens": 12032,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 26,
+        "reasoning_output_tokens": 12
+      },
+      "estimatedUsd": 0.00018982,
+      "findings": [],
+      "error": null
+    },
+    {
+      "case": "safe-default",
+      "split": "heldout",
+      "repeat": 0,
+      "arm": "current",
+      "seconds": 3.0716266250000044,
+      "usage": {
+        "input_tokens": 13622,
+        "cached_input_tokens": 12032,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 27,
+        "reasoning_output_tokens": 13
+      },
+      "estimatedUsd": 0.00029282,
+      "findings": [],
+      "error": null
+    },
+    {
+      "case": "safe-default",
+      "split": "heldout",
+      "repeat": 0,
+      "arm": "compact",
+      "seconds": 3.2501324580000075,
+      "usage": {
+        "input_tokens": 12611,
+        "cached_input_tokens": 12032,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 39,
+        "reasoning_output_tokens": 25
+      },
+      "estimatedUsd": 0.00019772000000000002,
+      "findings": [],
+      "error": null
+    },
+    {
+      "case": "safe-default",
+      "split": "heldout",
+      "repeat": 1,
+      "arm": "current",
+      "seconds": 2.842544790999993,
+      "usage": {
+        "input_tokens": 13622,
+        "cached_input_tokens": 12032,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 29,
+        "reasoning_output_tokens": 15
+      },
+      "estimatedUsd": 0.00029382,
+      "findings": [],
+      "error": null
+    },
+    {
+      "case": "safe-default",
+      "split": "heldout",
+      "repeat": 1,
+      "arm": "compact",
+      "seconds": 3.0109153749999824,
+      "usage": {
+        "input_tokens": 12611,
+        "cached_input_tokens": 12032,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 29,
+        "reasoning_output_tokens": 15
+      },
+      "estimatedUsd": 0.00019272000000000004,
+      "findings": [],
+      "error": null
+    },
+    {
+      "case": "safe-default",
+      "split": "heldout",
+      "repeat": 1,
+      "arm": "normal",
+      "seconds": 3.288373415999988,
+      "usage": {
+        "input_tokens": 12597,
+        "cached_input_tokens": 12544,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 33,
+        "reasoning_output_tokens": 19
+      },
+      "estimatedUsd": 0.00014724,
+      "findings": [],
+      "error": null
+    },
+    {
+      "case": "safe-default",
+      "split": "heldout",
+      "repeat": 2,
+      "arm": "compact",
+      "seconds": 2.7839097499999914,
+      "usage": {
+        "input_tokens": 11626,
+        "cached_input_tokens": 11008,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 27,
+        "reasoning_output_tokens": 13
+      },
+      "estimatedUsd": 0.00018538,
+      "findings": [],
+      "error": null
+    },
+    {
+      "case": "safe-default",
+      "split": "heldout",
+      "repeat": 2,
+      "arm": "normal",
+      "seconds": 2.7424442090000083,
+      "usage": {
+        "input_tokens": 12597,
+        "cached_input_tokens": 12032,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 12,
+        "reasoning_output_tokens": 0
+      },
+      "estimatedUsd": 0.00018282,
+      "findings": [],
+      "error": null
+    },
+    {
+      "case": "safe-default",
+      "split": "heldout",
+      "repeat": 2,
+      "arm": "current",
+      "seconds": 2.815581833000004,
+      "usage": {
+        "input_tokens": 13622,
+        "cached_input_tokens": 12032,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 30,
+        "reasoning_output_tokens": 16
+      },
+      "estimatedUsd": 0.00029432,
+      "findings": [],
+      "error": null
+    }
+  ]
+}
