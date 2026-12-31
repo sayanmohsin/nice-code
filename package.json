@@ -27,6 +27,8 @@
     "scripts/nice-code.mjs",
     "scripts/skills.mjs",
     "scripts/project.mjs",
+    "scripts/guidance.mjs",
+    "templates/",
     "scripts/knowledge.mjs",
     "scripts/rules.mjs",
     "scripts/review-context.mjs",
@@ -76,7 +78,9 @@
     "docs:dev": "pnpm --dir docs dev",
     "docs:build": "pnpm --dir docs build",
     "docs:format:check": "pnpm --dir docs format:check",
-    "test:node": "node --test scripts/project.test.mjs scripts/knowledge.test.mjs scripts/package.test.mjs scripts/rules.test.mjs scripts/engine.test.mjs scripts/source-review.test.mjs scripts/review-context.test.mjs scripts/review-benchmark-cases.test.mjs",
+    "guidance:check": "node scripts/nice-code.mjs guidance check --project .",
+    "test:guidance": "node --test scripts/guidance.test.mjs",
+    "test:node": "node --test scripts/guidance.test.mjs scripts/project.test.mjs scripts/knowledge.test.mjs scripts/package.test.mjs scripts/rules.test.mjs scripts/engine.test.mjs scripts/source-review.test.mjs scripts/review-context.test.mjs scripts/review-benchmark-cases.test.mjs",
     "review:benchmark": "node scripts/review-benchmark.mjs",
     "test:version": "bun test scripts/check-version.test.mts"
   }

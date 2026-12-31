@@ -16,3 +16,7 @@ The review path is:
 
 The checker detects the project ecosystem—including Java and Spring Boot—and scans changed files by default.
 Full scans, baselines, and audits are deliberate operations.
+
+## Project guidance
+
+The Node CLI routes `guidance` commands to `scripts/guidance.mjs`. The packaged catalog in `templates/` supplies document templates. Repository discovery recommends additions, and configured checks report local findings. Agent review uses exported context. See [project guidance](./project-guidance.md).

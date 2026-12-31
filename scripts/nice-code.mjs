@@ -103,6 +103,14 @@ async function downloadEngine() {
 }
 
 async function main() {
+  if (process.argv[2] === "guidance") {
+    const result = spawnSync(process.execPath,
+      [join(PACKAGE_ROOT, "scripts", "guidance.mjs"), ...process.argv.slice(3)],
+      { stdio: "inherit" });
+    if (result.error) throw result.error;
+    process.exitCode = result.status ?? 2;
+    return;
+  }
   if (process.argv[2] === "context") {
     const result = spawnSync(process.execPath,
       [join(PACKAGE_ROOT, "scripts", "review-context.mjs"), ...process.argv.slice(3)],

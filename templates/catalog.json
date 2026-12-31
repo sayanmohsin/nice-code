@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "templates": [
+    {
+      "id": "agents",
+      "path": "AGENTS.md",
+      "description": "Agent instructions and routing",
+      "source": "https://agents.md/",
+      "appliesTo": "all",
+      "content": "# Agent instructions\n\n## Project\n\nDescribe the project and its boundaries.\n\n## Working instructions\n\nLink to the owning architecture, design and coding guides.\n\n## Checks\n\nList the commands used to verify changes.\n"
+    },
+    {
+      "id": "architecture",
+      "path": "ARCHITECTURE.md",
+      "description": "System boundaries and responsibilities",
+      "source": "https://architecture.md/",
+      "appliesTo": "all",
+      "content": "# Architecture\n\n## Overview\n\nDescribe the system and its scope.\n\n## Components\n\nMap components to their responsibilities.\n\n## Boundaries and data flow\n\nDescribe dependencies and ownership.\n\n## Operations\n\nLink to deployment and recovery guidance.\n"
+    },
+    {
+      "id": "design",
+      "path": "DESIGN.md",
+      "description": "Product visual direction and component rules",
+      "source": "https://github.com/google-labs-code/design.md/blob/main/docs/spec.md",
+      "appliesTo": "web",
+      "content": "---\nname: Project design system\n---\n\n## Overview\n\nDescribe the visual direction and link to the implemented theme.\n\n## Colors\n\nDocument semantic color roles.\n\n## Typography\n\nDescribe type roles.\n\n## Layout\n\nDescribe spacing and responsive behavior.\n\n## Components\n\nLink to shared components and accessibility guidance.\n\n## Do's and Don'ts\n\nRecord project decisions and exceptions.\n"
+    },
+    {
+      "id": "coding",
+      "path": "docs/coding-standards.md",
+      "description": "Coding conventions and native checks",
+      "source": "https://www.typescriptlang.org/tsconfig/",
+      "appliesTo": "all",
+      "content": "# Coding standards\n\n## Conventions\n\nLink to the language and formatting configuration.\n\n## Verification\n\nList the project lint, type and format commands.\n\n## Exceptions\n\nRecord intentional deviations.\n"
+    },
+    {
+      "id": "testing",
+      "path": "docs/testing.md",
+      "description": "Test strategy and verification",
+      "source": "https://testing.googleblog.com/2015/04/just-say-no-to-more-end-to-end-tests.html",
+      "appliesTo": "all",
+      "content": "# Testing\n\n## Test layers\n\nDescribe unit, integration and end-to-end coverage.\n\n## Running tests\n\nList commands and required services.\n\n## CI\n\nDescribe the checks required for a change.\n"
+    },
+    {
+      "id": "security",
+      "path": "SECURITY.md",
+      "description": "Vulnerability reporting and supported versions",
+      "source": "https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/configure-vulnerability-reporting/add-security-policy",
+      "appliesTo": "all",
+      "content": "# Security policy\n\n## Supported versions\n\nIdentify supported releases.\n\n## Reporting a vulnerability\n\nProvide your private reporting channel and expected response process.\n"
+    },
+    {
+      "id": "release",
+      "path": "docs/release.md",
+      "description": "Release ownership and verification",
+      "source": "https://semver.org/",
+      "appliesTo": "all",
+      "content": "# Release process\n\n## Versioning\n\nDescribe version policy and release ownership.\n\n## Publication\n\nDescribe the release workflow and artifact verification.\n\n## Recovery\n\nLink to rollback and deployment guidance.\n"
+    },
+    {
+      "id": "contributing",
+      "path": "CONTRIBUTING.md",
+      "description": "Contributor setup and review process",
+      "source": "https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/setting-guidelines-for-repository-contributors",
+      "appliesTo": "all",
+      "content": "# Contributing\n\n## Setup\n\nDescribe prerequisites and installation.\n\n## Checks\n\nList verification commands.\n\n## Pull requests\n\nDescribe the review process.\n"
+    },
+    {
+      "id": "decision",
+      "path": "docs/adr/0001-template.md",
+      "description": "Architecture decision record template",
+      "source": "https://adr.github.io/madr/",
+      "appliesTo": "all",
+      "content": "# Decision title\n\n## Status\n\nProposed\n\n## Context\n\nDescribe the problem and constraints.\n\n## Decision\n\nRecord the chosen approach and alternatives.\n\n## Consequences\n\nDescribe benefits and costs.\n"
+    },
+    {
+      "id": "context",
+      "path": "NICE-CODE.md",
+      "description": "Project context for Nice Code",
+      "source": "https://agents.md/",
+      "appliesTo": "all",
+      "content": "# Nice Code project context\n\n## Project\n\nDescribe the project and its priorities.\n\n## Guidance\n\nLink to the authoritative architecture, design and coding documents.\n\n## Review priorities\n\nDescribe rules that need human or agent judgment. Configure checks in .nice-code/guidance.json.\n"
+    },
+    {
+      "id": "llms",
+      "path": "llms.txt",
+      "description": "Index public documentation for language models",
+      "source": "https://llmstxt.org/",
+      "appliesTo": "optional",
+      "content": "# Project name\n\n> Describe the project and its purpose.\n\n## Documentation\n\n- [Getting started](https://example.com/docs/): Replace with the public documentation URL.\n"
+    }
+  ]
+}

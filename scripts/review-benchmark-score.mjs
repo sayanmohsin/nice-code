@@ -1,7 +1,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { join, resolve } from "node:path";
-import { cases } from "./review-benchmark-cases.mjs";
+import { cases } from "./review-benchmark-cases.fixture.mjs";
 
 const dir = resolve(process.argv[2] ?? ".");
 const data = JSON.parse(await readFile(join(dir, "runs.json"), "utf8"));

@@ -109,3 +109,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for development and pattern contribution 
 ## License
 
 [MIT](LICENSE)
+
+## Project guidance
+
+Use `nice-code guidance advise --project .` to discover document templates and checks. See [project guidance](docs/project-guidance.md) for configuration and optional Claude review.

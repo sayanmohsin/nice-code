@@ -5,7 +5,7 @@ import { mkdtemp, mkdir, readFile, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { cases } from "./review-benchmark-cases.mjs";
+import { cases } from "./review-benchmark-cases.fixture.mjs";
 import { reviewContext } from "./review-context.mjs";
 
 const exec = promisify(execFile);

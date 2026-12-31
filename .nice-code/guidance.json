@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "checks": [
+    {
+      "id": "architecture",
+      "type": "required-file",
+      "path": "docs/architecture.md",
+      "level": "review"
+    },
+    {
+      "id": "context",
+      "type": "required-file",
+      "path": "NICE-CODE.md",
+      "level": "review"
+    },
+    {
+      "id": "documentation-governance",
+      "type": "required-file",
+      "path": "docs/documentation-governance.md",
+      "level": "review"
+    },
+    {
+      "id": "tests",
+      "type": "required-script",
+      "path": "package.json",
+      "script": "test",
+      "level": "review"
+    },
+    {
+      "id": "security",
+      "type": "required-file",
+      "path": "SECURITY.md",
+      "level": "review"
+    },
+    {
+      "id": "release",
+      "type": "required-file",
+      "path": "docs/releasing.md",
+      "level": "review"
+    }
+  ]
+}

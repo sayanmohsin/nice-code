@@ -53,6 +53,7 @@ export default defineConfig({
           items: [
             { text: "CLI", link: "/cli" },
             { text: "Project integration", link: "/project-integration" },
+            { text: "Project guidance", link: "/project-guidance" },
             { text: "Skills", link: "/skills" },
             { text: "Agent integration", link: "/agent-integration" },
             { text: "Review cost benchmark", link: "/review-cost-benchmark" },

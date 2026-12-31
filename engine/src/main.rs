@@ -1091,7 +1091,18 @@ fn analyze_context(context: &FileContext<'_>) -> Vec<Finding> {
             "https://tree-sitter.github.io/tree-sitter/",
         ));
     }
-    for (index, (line, lower)) in content.lines().zip(context.lowercase.lines()).enumerate() {
+    // Clap binaries intentionally write user-facing output to stdout and stderr.
+    let is_clap_cli = (path == "main.rs" || path.ends_with("/main.rs"))
+        && content.contains("clap::")
+        && content.contains("#[derive(Parser");
+    let mut line_offset = 0;
+    for (index, (line, lower)) in content
+        .split_inclusive('\n')
+        .zip(context.lowercase.split_inclusive('\n'))
+        .enumerate()
+    {
+        let current_offset = line_offset;
+        line_offset += line.len();
         if SENSITIVE_LOGGING
             .iter()
             .any(|needle| lower.contains(needle))
@@ -1116,6 +1127,11 @@ fn analyze_context(context: &FileContext<'_>) -> Vec<Finding> {
             .any(|needle| lower.contains(needle))
             && !SENSITIVE_WORDS.iter().any(|needle| lower.contains(needle))
             && !is_non_production_review_context(path)
+            && !(is_clap_cli && (lower.contains("println!(") || lower.contains("eprintln!(")))
+            && (!path.ends_with(".rs")
+                || context
+                    .syntax_tree
+                    .is_none_or(|tree| rust_output_macro_on_line(tree, lower, current_offset)))
         {
             findings.push(finding("AP-LOG-002", "Unstructured production output", "logging", "warning", "REVIEW", path, index + 1, "Review whether this output is structured, contextual, and appropriate for production.", "https://microsoft.github.io/rust-guidelines/guidelines/universal/"));
         }
@@ -1162,6 +1178,24 @@ fn finding(
         source: source.into(),
     }
 }
+fn rust_output_macro_on_line(tree: &tree_sitter::Tree, line: &str, offset: usize) -> bool {
+    ["println!(", "eprintln!("].iter().any(|pattern| {
+        line.match_indices(pattern).any(|(index, _)| {
+            let position = offset + index;
+            let mut node = tree
+                .root_node()
+                .descendant_for_byte_range(position, position + 1);
+            while let Some(current) = node {
+                if current.kind() == "macro_invocation" {
+                    return true;
+                }
+                node = current.parent();
+            }
+            false
+        })
+    })
+}
+
 fn is_js(path: &str) -> bool {
     [".js", ".jsx", ".ts", ".tsx", ".mjs", ".cjs"]
         .iter()
@@ -2043,6 +2077,31 @@ mod tests {
         let mut parser = SyntaxParser::new();
         let findings = analyze_with_parser("src/bad.ts", "function broken() {", &mut parser);
         assert!(findings.iter().any(|f| f.id == "AP-SYNTAX-001"));
+    }
+
+    #[test]
+    fn ignores_rust_logging_patterns_in_string_literals() {
+        let findings = analyze_with_parser(
+            "src/lib.rs",
+            r#"const PATTERNS: &[&str] = &["println!(", "eprintln!("];
+fn run() { println!("hello"); }"#,
+            &mut SyntaxParser::new(),
+        );
+        assert_eq!(findings.iter().filter(|f| f.id == "AP-LOG-002").count(), 1);
+    }
+
+    #[test]
+    fn allows_cli_output_without_hiding_secret_logs() {
+        let source = "use clap::Parser;\n#[derive(Parser)]\nstruct Args {}\nfn main() {\n println!(\"hello\");\n eprintln!(\"token {}\", token);\n}";
+        let findings = analyze_with_parser("src/main.rs", source, &mut SyntaxParser::new());
+        assert!(!findings.iter().any(|f| f.id == "AP-LOG-002"));
+        assert!(findings.iter().any(|f| f.id == "AP-LOG-001"));
+        let findings = analyze_with_parser(
+            "src/server.rs",
+            "fn run() { println!(\"hello\"); }",
+            &mut SyntaxParser::new(),
+        );
+        assert!(findings.iter().any(|f| f.id == "AP-LOG-002"));
     }
 
     #[test]

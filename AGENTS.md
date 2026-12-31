@@ -20,3 +20,7 @@ npm run check:docs
 npm test
 node scripts/nice-code.mjs --all --project . --format json
 ```
+
+## Project guidance
+
+Use `npm run guidance:check` to review configured guidance checks. Keep templates, CLI behavior and VitePress documentation aligned.

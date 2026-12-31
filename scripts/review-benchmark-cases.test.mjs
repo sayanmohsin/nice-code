@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { cases } from "./review-benchmark-cases.mjs";
+import { cases } from "./review-benchmark-cases.fixture.mjs";
 
 const load = source => import("data:text/javascript;base64," + Buffer.from(source.replace(
   'import { key } from "./context.mjs";',

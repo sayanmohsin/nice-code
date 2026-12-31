@@ -31,6 +31,7 @@ jobs:
       - run: cargo test --manifest-path engine/Cargo.toml
       - run: cargo clippy --manifest-path engine/Cargo.toml --all-targets -- -D warnings
       - run: cargo build --manifest-path engine/Cargo.toml
+      - run: npm run guidance:check
       - run: npm run test:node
       - run: node scripts/nice-code.mjs --ci --project . --format agent
       - run: node scripts/knowledge.mjs compile --check
@@ -69,6 +70,7 @@ jobs:
       - run: cargo doc --manifest-path engine/Cargo.toml --no-deps
       - run: cargo build --release --manifest-path engine/Cargo.toml
       - run: cargo build --manifest-path engine/Cargo.toml
+      - run: npm run guidance:check
       - run: npm run test:node
       - run: node scripts/nice-code.mjs --ci --project . --format agent
       - run: node scripts/knowledge.mjs compile --check
@@ -103,6 +105,7 @@ jobs:
           toolchain: 1.90.0
       - run: cargo test --locked --manifest-path engine/Cargo.toml
       - run: cargo build --locked --manifest-path engine/Cargo.toml
+      - run: npm run guidance:check
       - run: npm run test:node
 
   platform-builds:
