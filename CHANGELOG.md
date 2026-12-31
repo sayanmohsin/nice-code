@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.6.0](https://github.com/sayanmohsin/nice-code/compare/v0.5.1...v0.6.0) (2026-12-31)
+
+
+### Features
+
+* add project guidance and refine scan detection ([418e1b3](https://github.com/sayanmohsin/nice-code/commit/418e1b36d656fcedd176469980a1546775025d39))
+
 ## [0.5.1](https://github.com/sayanmohsin/nice-code/compare/v0.5.0...v0.5.1) (2026-12-28)
 
 
